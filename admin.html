@@ -1050,7 +1050,6 @@ Thank you so much!`;
       notes.push(`Includes the bottles and shots from detox cleanses (${list}).`);
     }
     if (t.sixPacksNoFlavors) notes.push(`${t.sixPacksNoFlavors} six-pack${t.sixPacksNoFlavors === 1 ? '' : 's'} had no flavors listed, so ${t.sixPacksNoFlavors === 1 ? "it isn't" : "they aren't"} counted. What the order says: \u201c${affEsc(t.unreadable.join('\u201d, \u201c'))}\u201d`);
-    if (allOrders.length > pendingCount) notes.push(`Counts all ${allOrders.length} orders for this day, including ${allOrders.length - pendingCount} already fulfilled.`);
 
     return `<details class="prep-box" data-key="${affEsc(dayKey)}" ontoggle="prepToggled(this)"${prepOpenKeys.has(dayKey) ? ' open' : ''}>
       <summary>To make for this day<span class="prep-sub">${summary.join(' · ') || 'nothing yet'}</span></summary>
@@ -1083,21 +1082,9 @@ Thank you so much!`;
     sortedGroups.forEach(g => g.orders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)));
     noDateOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
-    // Orders for the same day that are already fulfilled still count toward
-    // what had to be made, so the day's totals don't shrink as you hand
-    // orders out.
-    const fulfilledByDate = new Map();
-    fulfilledAll.forEach(o => {
-      const d = parseOrderDate(o);
-      if (!d) return;
-      const k = dateGroupKey(d);
-      if (!fulfilledByDate.has(k)) fulfilledByDate.set(k, []);
-      fulfilledByDate.get(k).push(o);
-    });
-
     let html = sortedGroups.map(g => `
       <div class="date-group-header">${dateGroupLabel(g.date)}<span class="date-group-count">${g.orders.length} order${g.orders.length === 1 ? '' : 's'}</span></div>
-      ${prepBox(g.orders.concat(fulfilledByDate.get(g.key) || []), g.orders.length, g.key)}
+      ${prepBox(g.orders, g.orders.length, g.key)}
       ${g.orders.map(o => orderCard(o, false)).join('')}
     `).join('');
 
