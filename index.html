@@ -494,6 +494,19 @@
   .mbh-promo-lede{font-size:16px; margin-top:10px;}
   .mbh-promo-add{margin:14px 0 8px; font-size:16px;}
   @media (max-width:760px){ .mbh-promo-grid{grid-template-columns:1fr;} .mbh-promo-photo{max-width:200px;} }
+  /* Mimosa Juice gallon deal */
+  .gdeal{padding:6px 0 4px;}
+  .gdeal-card{display:flex; align-items:center; gap:16px; max-width:620px; margin:0 auto; background:#E9D8B4; color:var(--dark); border:3px solid var(--orange); border-radius:var(--radius); padding:12px; box-shadow:var(--shadow);}
+  .gdeal-card img{width:38%; max-width:180px; height:auto; flex:none; border-radius:12px;}
+  .gdeal-info{flex:1; min-width:0;}
+  .gdeal-info h2{font-size:clamp(22px,5.5vw,30px);}
+  .gdeal-info p{margin:4px 0 0; font-size:15px; line-height:1.35;}
+  .gdeal-price{display:flex; align-items:baseline; gap:10px; margin:8px 0 10px; font-family:'Space Mono',monospace; font-weight:700;}
+  .gdeal-price s{font-size:20px; opacity:.6;}
+  .gdeal-price strong{font-size:32px; color:#B83D14;}
+  .gdeal .qty-controls{display:flex; align-items:center; gap:12px;}
+  .gdeal .qbtn{width:40px; height:40px; border-color:var(--dark); background:#fff; color:var(--dark);}
+  .gdeal .qty{font-size:22px; min-width:24px;}
 </style>
 <script type="application/ld+json">
 {
@@ -977,6 +990,24 @@
   </div>
 </nav>
 
+<section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
+  <div class="wrap">
+    <div class="gdeal-card">
+      <img src="/images/mimosa-juice-gallon.webp" width="600" height="800" alt="Gallon of My Mom's Juice Mimosa Juice, fresh-squeezed orange juice">
+      <div class="gdeal-info">
+        <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
+        <p>Fresh-squeezed orange juice, 128oz</p>
+        <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
+        <span class="qty-controls">
+          <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
+          <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
+          <button type="button" class="qbtn" data-delta="1" aria-label="Add a Mimosa Juice gallon">+</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="sixpack" style="padding:24px 0 40px;">
   <div class="wrap">
     <div class="section-head">
@@ -1085,7 +1116,7 @@
         <h2 style="font-size:clamp(30px,5vw,44px); color:#fff;">Gallons &amp; Half Gallons</h2>
       </div>
     </div>
-    <p style="margin:0 0 16px; color:#fff;">Gallons (128oz) — $30 &middot; Half Gallons (64oz) — $19</p>
+    <p style="margin:0 0 16px; color:#fff;">Gallons (128oz) — $30 &middot; Half Gallons (64oz) — $19 &middot; Mimosa Juice gallon on sale for $20</p>
     <button type="button" id="startGallonsBtn" class="add-btn" style="display:none; padding:18px 32px; font-size:19px; width:100%; margin-bottom:16px; background:#fff; color:var(--orange);">Order gallons or half gallons</button>
     <p id="gallonSundayNote" style="display:none; margin:0 0 16px; color:#fff; font-weight:700;"></p>
     <div class="detox-grid" id="gallonGrid" style="margin-top:24px;"></div>
@@ -1429,6 +1460,11 @@
   const GALLON_FLAVOR_IDS = ['green','vampiro','mimosa','sunrise','grapefruit','sonsfav','watermelon','pepino','horchata','horchatalatte','strawhorchata','stlemonade'];
   const GALLON_PRICE = 30;
   const HALF_GALLON_PRICE = 19;
+  const MIMOSA_GALLON_SALE_PRICE = 20; // sale price — must match server.js
+  function gallonKeyPrice(key){
+    if(key === 'mimosa_gallon') return MIMOSA_GALLON_SALE_PRICE;
+    return key.endsWith('_gallon') ? GALLON_PRICE : HALF_GALLON_PRICE;
+  }
   let gallonCart = {};
 
   // Persist the cart across a trip to Stripe Checkout and back. Without
@@ -2014,7 +2050,7 @@
         ${it.id==='pepino' && !sundayOnly ? PEPINO_NOTE : ''}
         <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
           <div class="${gLocked && !locked ? 'unavailable' : ''}" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <span><strong>Gallon (128oz)</strong> <span class="mono">$${GALLON_PRICE}</span></span>
+            <span><strong>Gallon (128oz)</strong> <span class="mono">${it.id==='mimosa' ? `<s style="opacity:.6;">$${GALLON_PRICE}</s> $${MIMOSA_GALLON_SALE_PRICE}` : `$${GALLON_PRICE}`}</span></span>
             <span class="qty-controls">
               <button class="qbtn" data-action="minus" data-flavor="${it.id}" data-size="gallon">–</button>
               <span class="qty mono" id="gqty-${it.id}_gallon">${gallonCart[it.id+'_gallon']||0}</span>
@@ -2034,6 +2070,17 @@
       gallonGrid.appendChild(card);
     });
   }
+
+  document.getElementById('mimosaDeal').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.qbtn');
+    if(!btn) return;
+    const delta = Number(btn.dataset.delta);
+    adjustCartLine('gallon', 'mimosa_gallon', delta);
+    if(delta > 0){
+      showAddedToast('Mimosa Juice — Gallon added to order');
+      moveToOtherDayIfNeeded();
+    }
+  });
 
   gallonGrid.addEventListener('click', (e)=>{
     const btn = e.target.closest('.qbtn');
@@ -2247,7 +2294,7 @@
     t += extras.hydration * hydrationUnitPrice();
     t += extras.sticks * STICK_PRICE;
     Object.keys(gallonCart).forEach(key=>{
-      const unitPrice = key.endsWith('_gallon') ? GALLON_PRICE : HALF_GALLON_PRICE;
+      const unitPrice = gallonKeyPrice(key);
       t += (gallonCart[key]||0) * unitPrice;
     });
     return t;
@@ -2293,6 +2340,7 @@
   function updateCartUI(){
     saveCartToStorage();
     updateReorderBar();
+    document.getElementById('mimosaDealQty').textContent = gallonCart.mimosa_gallon || 0;
     document.getElementById('cartCount').textContent = totalCount();
     const vcCount = document.getElementById('viewCartCount');
     if(vcCount) vcCount.textContent = totalCount();
@@ -2311,7 +2359,7 @@
       const [flavorId, size] = key.split(/_(?=gallon$|half$)/);
       const flavor = items.find(it=>it.id===flavorId);
       const sizeLabel = size === 'gallon' ? 'Gallon (128oz)' : 'Half Gallon (64oz)';
-      const unitPrice = size === 'gallon' ? GALLON_PRICE : HALF_GALLON_PRICE;
+      const unitPrice = gallonKeyPrice(key);
       rows.push({type:'gallon', key, qty:gallonCart[key], total:gallonCart[key]*unitPrice, label:`${flavor?flavor.name:'Item'} — ${sizeLabel} <span class="cart-unit">$${unitPrice} ea</span>`});
     });
     // Hydration pouches / single sticks only show in the summary when the
