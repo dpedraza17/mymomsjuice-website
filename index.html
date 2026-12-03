@@ -496,17 +496,21 @@
   @media (max-width:760px){ .mbh-promo-grid{grid-template-columns:1fr;} .mbh-promo-photo{max-width:200px;} }
   /* Mimosa Juice gallon deal */
   .gdeal{padding:6px 0 4px;}
-  .gdeal-card{display:flex; align-items:center; gap:16px; max-width:620px; margin:0 auto; background:#E9D8B4; color:var(--dark); border:3px solid var(--orange); border-radius:var(--radius); padding:12px; box-shadow:var(--shadow);}
+  .gdeal-card{display:flex; flex-wrap:wrap; align-items:center; gap:16px; max-width:620px; margin:0 auto; background:#E9D8B4; color:var(--dark); border:3px solid var(--orange); border-radius:var(--radius); padding:12px; box-shadow:var(--shadow);}
   .gdeal-card img{width:38%; max-width:180px; height:auto; flex:none; border-radius:12px;}
   .gdeal-info{flex:1; min-width:0;}
   .gdeal-info h2{font-size:clamp(22px,5.5vw,30px);}
   .gdeal-info p{margin:4px 0 0; font-size:15px; line-height:1.35;}
-  .gdeal-price{display:flex; align-items:baseline; gap:10px; margin:8px 0 10px; font-family:'Space Mono',monospace; font-weight:700;}
+  .gdeal-price{display:flex; align-items:baseline; gap:10px; margin:8px 0 0; font-family:'Space Mono',monospace; font-weight:700;}
   .gdeal-price s{font-size:20px; opacity:.6;}
   .gdeal-price strong{font-size:32px; color:#B83D14;}
   .gdeal .qty-controls{display:flex; align-items:center; gap:12px;}
   .gdeal .qbtn{width:40px; height:40px; border-color:var(--dark); background:#fff; color:var(--dark);}
   .gdeal .qty{font-size:22px; min-width:24px;}
+  .gdeal-actions{flex:1 1 100%; display:flex; align-items:center; gap:14px;}
+  .gdeal-add{flex:1; min-width:0; min-height:46px; border:none; border-radius:999px; background:var(--yellow); color:var(--dark); font-weight:800; font-size:17px; white-space:nowrap;}
+  @media (max-width:360px){ .gdeal-add{font-size:15px;} .gdeal-actions{gap:8px;} .gdeal .qty-controls{gap:8px;} }
+  .gdeal-add.in-cart{background:var(--dark); color:#fff;}
 </style>
 <script type="application/ld+json">
 {
@@ -998,6 +1002,9 @@
         <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
         <p>Fresh-squeezed orange juice, 128oz</p>
         <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
+      </div>
+      <div class="gdeal-actions">
+        <button type="button" class="gdeal-add" id="mimosaDealAdd">Add to cart</button>
         <span class="qty-controls">
           <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
           <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
@@ -2072,9 +2079,9 @@
   }
 
   document.getElementById('mimosaDeal').addEventListener('click', (e)=>{
-    const btn = e.target.closest('.qbtn');
+    const btn = e.target.closest('.qbtn, .gdeal-add');
     if(!btn) return;
-    const delta = Number(btn.dataset.delta);
+    const delta = btn.classList.contains('gdeal-add') ? 1 : Number(btn.dataset.delta);
     adjustCartLine('gallon', 'mimosa_gallon', delta);
     if(delta > 0){
       showAddedToast('Mimosa Juice — Gallon added to order');
@@ -2341,6 +2348,9 @@
     saveCartToStorage();
     updateReorderBar();
     document.getElementById('mimosaDealQty').textContent = gallonCart.mimosa_gallon || 0;
+    const dealAdd = document.getElementById('mimosaDealAdd');
+    dealAdd.textContent = gallonCart.mimosa_gallon ? 'Added to cart ✓' : 'Add to cart';
+    dealAdd.classList.toggle('in-cart', !!gallonCart.mimosa_gallon);
     document.getElementById('cartCount').textContent = totalCount();
     const vcCount = document.getElementById('viewCartCount');
     if(vcCount) vcCount.textContent = totalCount();
