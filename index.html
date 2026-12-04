@@ -529,6 +529,15 @@
   .gdeal-add{flex:1; min-width:0; min-height:46px; border:none; border-radius:999px; background:var(--yellow); color:var(--dark); font-weight:800; font-size:17px; white-space:nowrap;}
   @media (max-width:360px){ .gdeal-add{font-size:15px;} .gdeal-actions{gap:8px;} .gdeal .qty-controls{gap:8px;} }
   .gdeal-add.in-cart{background:var(--dark); color:#fff;}
+  /* Section buttons + Mimosa gallon deal sit under the immunity shots, inside the builder box. */
+  #builderContent .jump-nav{background:transparent; padding:22px 0 12px;}
+  #builderContent .jump-nav .wrap, #builderContent .gdeal .wrap{padding-left:0; padding-right:0;}
+  #builderContent .jump-nav .chip{border-color:rgba(255,255,255,0.35);}
+  #builderContent .gdeal{padding:0;}
+  /* Bottle photos on the single 16oz cards */
+  #menuItems .item-photo{display:block; width:auto; height:110px; max-width:100%; object-fit:contain; margin:0 auto 4px;}
+  #menuGrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (min-width:640px){ #menuGrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
 </style>
 <script type="application/ld+json">
 {
@@ -991,37 +1000,6 @@
   </div>
 </div>
 
-<nav class="jump-nav" aria-label="Jump to a section">
-  <div class="wrap">
-    <a class="chip" href="#sixpack">6-Packs</a>
-    <a class="chip" href="#shotBuilderCard">Immunity shots</a>
-    <a class="chip" href="#" id="jumpSingles">Single bottles</a>
-    <a class="chip" href="#detox">Cleanses</a>
-    <a class="chip" href="#gallons">Gallons</a>
-  </div>
-</nav>
-
-<section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
-  <div class="wrap">
-    <div class="gdeal-card">
-      <img src="/images/mimosa-juice-gallon.webp" width="600" height="800" alt="Gallon of My Mom's Juice Mimosa Juice, fresh-squeezed orange juice">
-      <div class="gdeal-info">
-        <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
-        <p>Fresh-squeezed orange juice, 128oz</p>
-        <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
-      </div>
-      <div class="gdeal-actions">
-        <button type="button" class="gdeal-add" id="mimosaDealAdd">Add to cart</button>
-        <span class="qty-controls">
-          <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
-          <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
-          <button type="button" class="qbtn" data-delta="1" aria-label="Add a Mimosa Juice gallon">+</button>
-        </span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="sixpack" style="padding:24px 0 40px;">
   <div class="wrap">
     <div class="section-head">
@@ -1052,6 +1030,36 @@
           </span>
         </div>
         <p style="font-size:13px; margin:6px 0 0; color:#E9D8B4;">$5 each, or $4 each when ordering 5 or more.</p>
+<nav class="jump-nav" aria-label="Jump to a section">
+  <div class="wrap">
+    <a class="chip" href="#sixpack">6-Packs</a>
+    <a class="chip" href="#shotBuilderCard">Immunity shots</a>
+    <a class="chip" href="#" id="jumpSingles">Single bottles</a>
+    <a class="chip" href="#detox">Cleanses</a>
+    <a class="chip" href="#gallons">Gallons</a>
+  </div>
+</nav>
+
+<section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
+  <div class="wrap">
+    <div class="gdeal-card">
+      <img src="/images/mimosa-juice-gallon.webp" width="600" height="800" alt="Gallon of My Mom's Juice Mimosa Juice, fresh-squeezed orange juice">
+      <div class="gdeal-info">
+        <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
+        <p>Fresh-squeezed orange juice, 128oz</p>
+        <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
+      </div>
+      <div class="gdeal-actions">
+        <button type="button" class="gdeal-add" id="mimosaDealAdd">Add to cart</button>
+        <span class="qty-controls">
+          <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
+          <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
+          <button type="button" class="qbtn" data-delta="1" aria-label="Add a Mimosa Juice gallon">+</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
         <button type="button" id="jumpToExtraBottles" class="add-btn" style="display:none; text-align:center; padding:18px 32px; font-size:19px; width:100%; margin-top:16px; background:var(--yellow); color:var(--dark); box-sizing:border-box;">Add extra bottles to your order?</button>
         <h3 class="display" style="font-size:24px; margin:30px 0 4px;">Single 16oz bottles — $7 each</h3>
         <div class="menu-grid" id="menuGrid" style="margin-top:12px;">
@@ -1972,6 +1980,7 @@
       card.style.setProperty('--dot', it.color);
       card.id = 'item-' + it.id;
       card.innerHTML = `
+        ${it.img ? `<img class="item-photo" src="${it.img}" height="900" loading="lazy" decoding="async" alt="${it.name} bottle">` : ''}
         <div class="item-top">
           <div>
             <div class="item-name">${it.name}</div>
