@@ -496,10 +496,6 @@
   @media (max-width:380px){ .jump-nav .chip{font-size:12px; padding:9px 8px;} }
   .lineup-photo{padding:14px 0 0; background:var(--dark);}
   .lineup-photo img{width:100%; height:auto; border-radius:14px; box-shadow:var(--shadow);}
-  .holiday-banner{background:#DCC495; color:var(--dark); font-size:14px; text-align:center; padding:7px 16px;}
-  .holiday-banner summary{cursor:pointer; font-weight:800;}
-  .holiday-banner div{max-width:620px; margin:8px auto 2px; text-align:left; line-height:1.5;}
-  .holiday-banner p{margin:0 0 8px;}
   .reorder-bar{display:none; background:var(--dark); border-bottom:3px solid var(--orange); padding:12px 0; text-align:center;}
   .reorder-btn{background:var(--yellow); color:var(--dark); border:none; border-radius:999px; padding:12px 22px; font-weight:800; font-size:16px; box-shadow:0 3px 0 rgba(0,0,0,.35);}
   .reorder-bar p{margin:0 0 8px; font-weight:700; font-size:15px;}
@@ -543,6 +539,12 @@
   #menuItems .unavailable .bq{background:#D5D9D2;}
   #menuItems .unavailable .bq-add{font-size:13.5px; line-height:1.2; padding:0 8px;}
   #menuItems .bq-step{padding:0 5px;}
+  /* Unavailable flavors: a taller button that offers the next day. */
+  #builderGrid .unavailable .bq, #menuItems .unavailable .bq{height:auto; min-height:48px; border-radius:20px; background:#E4E7E1;}
+  #builderGrid .unavailable .bq-add, #menuItems .unavailable .bq-add{padding:9px 10px; line-height:1.25; font-size:14.5px;}
+  #menuItems .unavailable .bq-add{font-size:13.5px; padding:9px 7px;}
+  .bq-add .na-when{display:block; font-weight:600;}
+  .bq-add .na-ask{display:block; margin-top:3px; font-weight:800; text-decoration:underline;}
   @media (min-width:640px){ #menuGrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
   #shotBuilderCard .shot-photo{width:auto; height:80px; flex:none;}
   #shotBuilderCard .shot-photo + .fc-info{flex:1; min-width:0; max-width:none;}
@@ -945,14 +947,6 @@
   </div>
   <div class="free-del-banner">🚚 Free delivery on orders of $100 or more</div>
 </header>
-
-<details id="holidayBanner" class="holiday-banner">
-  <summary>🎄🦃 Holiday schedule — tap to see closed days</summary>
-  <div>
-    <p><strong>Thanksgiving weekend (Nov 27&ndash;29):</strong> no pop-ups Sat Nov 28 or Sun Nov 29, no Mesa pickup that weekend, no deliveries Fri Nov 27 or Sun Nov 29.</p>
-    <p><strong>Christmas weekend (Dec 25&ndash;27):</strong> no pop-ups Sat Dec 26 or Sun Dec 27, no Mesa pickup that weekend, no deliveries Fri Dec 25 or Sun Dec 27.</p>
-  </div>
-</details>
 
 <section class="hero" id="intro">
   <div class="wrap">
@@ -2000,7 +1994,7 @@
         <p class="item-desc" style="-webkit-line-clamp:1;">16oz bottle</p>
         ${it.id==='pepino' && !na ? PEPINO_NOTE : ''}
         <span class="bq${cart[it.id] ? ' has-qty' : ''}">
-          <button type="button" class="bq-add" data-action="plus" data-id="${it.id}" aria-label="${na ? `${it.name}: ${notAvailableLabel(it.id)}` : `Add ${it.name} to cart`}">${na ? notAvailableLabel(it.id) : 'Add to cart'}</button>
+          <button type="button" class="bq-add" data-action="plus" data-id="${it.id}" aria-label="${na ? `${it.name}: ${plainText(notAvailableLabel(it.id))}` : `Add ${it.name} to cart`}">${na ? notAvailableLabel(it.id) : 'Add to cart'}</button>
           <span class="bq-step">
             <button type="button" class="qbtn" data-action="minus" data-id="${it.id}" aria-label="Remove one ${it.name}">–</button>
             <span class="qty mono" id="qty-${it.id}" aria-live="polite">${cart[it.id]||0}</span>
@@ -2029,23 +2023,45 @@
   }
   function notAvailableLabel(id){
     const d = nextDayFor(id);
-    return d ? `Not available until ${d.dayName.slice(0,3)}, ${d.shortDate}` : unavailableNote();
+    if(!d) return unavailableNote();
+    const day = `${d.dayName.slice(0,3)}, ${d.shortDate}`;
+    const ask = d.isPickup ? `Pick it up on ${day} instead?` : `Get it delivered on ${day} instead?`;
+    return `<span class="na-when">Not available until ${day}.</span> <span class="na-ask">${ask}</span>`;
   }
-  function offerAvailableDay(id){
+  function plainText(html){ return html.replace(/<[^>]+>/g, ''); }
+  // Tapping an unavailable flavor moves the order to the first day that has
+  // it, then tells the customer the date changed.
+  function switchToAvailableDay(id){
     const cur = getCurrentDay();
     const next = nextDayFor(id);
     const name = itemNameById(id);
-    showDayConflict({
-      title: `${name} isn't available for ${cur.dayName}, ${cur.dateStr} ${dayWord(cur)}`,
-      text: conflictReasonText(cur, [name]),
-      primaryLabel: next ? `Switch to ${next.dayName}, ${next.dateStr}` : 'Got it',
-      onPrimary: next ? ()=>{
-        const i = getDayOptions().findIndex(o => o.iso === next.iso);
-        if(i < 0) return;
-        if(mode === 'delivery') chooseDeliveryDay(i); else choosePickupDay(mode, i);
-      } : null,
-      secondaryLabel: next ? `Keep ${cur.dayName}, ${cur.dateStr}` : '',
+    if(!next){
+      showDayConflict({
+        title: `${name} isn't available for ${cur.dayName}, ${cur.dateStr} ${dayWord(cur)}`,
+        text: conflictReasonText(cur, [name]),
+        primaryLabel: 'Got it',
+      });
+      return;
+    }
+    const changedMode = mode;
+    const setDay = day => {
+      const i = getDayOptions().findIndex(o => o.iso === day.iso);
+      if(i < 0) return;
+      if(mode === 'delivery') chooseDeliveryDay(i); else choosePickupDay(mode, i);
+    };
+    const notify = () => showDayConflict({
+      title: `Your ${dayWord(next)} date was changed`,
+      text: `Your order is now set for ${dayWord(next)} on ${next.dayName}, ${next.dateStr}. You can now add ${name}.`,
+      primaryLabel: 'Got it',
+      secondaryLabel: `Switch back to ${cur.dayName}, ${cur.dateStr}`,
+      onSecondary: ()=>{ if(mode === changedMode) setDay(cur); },
     });
+    setDay(next);
+    if(getCurrentDay().iso === next.iso){ notify(); return; }
+    // Something already in the cart can't go on that day: the customer is
+    // asked first, and gets the same notice once they agree to switch.
+    const confirmSwitch = dayConflictState && dayConflictState.onPrimary;
+    if(confirmSwitch) dayConflictState.onPrimary = ()=>{ confirmSwitch(); notify(); };
   }
 
   function renderBuilder(){
@@ -2063,7 +2079,7 @@
         ${it.img ? `<img class="fc-photo" src="${it.img}" width="334" height="900" loading="lazy" decoding="async" alt="${it.name} bottle">` : ''}
         <span class="fc-info"><strong>${it.name}</strong> — ${it.desc}${it.id==='pepino' && !na ? PEPINO_NOTE : ''}</span>
         <span class="bq${builderQty[it.id] ? ' has-qty' : ''}">
-          <button type="button" class="bq-add" data-action="plus" data-flavor="${it.id}" aria-label="${na ? `${it.name}: ${notAvailableLabel(it.id)}` : `Add ${it.name} to cart`}">${na ? notAvailableLabel(it.id) : 'Add to cart'}</button>
+          <button type="button" class="bq-add" data-action="plus" data-flavor="${it.id}" aria-label="${na ? `${it.name}: ${plainText(notAvailableLabel(it.id))}` : `Add ${it.name} to cart`}">${na ? notAvailableLabel(it.id) : 'Add to cart'}</button>
           <span class="bq-step">
             <button type="button" class="qbtn" data-action="minus" data-flavor="${it.id}" aria-label="Remove one ${it.name}">–</button>
             <span class="qty mono" id="bqty-${it.id}" aria-live="polite">${builderQty[it.id]||0}</span>
@@ -2171,7 +2187,7 @@
     const itemInfo = items.find(x=>x.id===id);
     const itemName = itemInfo ? itemInfo.name : 'Item';
     if(btn.dataset.action==='plus' && isUnavailableForDay(id)){
-      offerAvailableDay(id);
+      switchToAvailableDay(id);
       return;
     }
     if(btn.dataset.action==='plus'){
@@ -2298,7 +2314,7 @@
     const id = btn.dataset.flavor;
     const current = builderQty[id] || 0;
     if(btn.dataset.action==='plus' && isUnavailableForDay(id)){
-      offerAvailableDay(id);
+      switchToAvailableDay(id);
       return;
     }
     if(btn.dataset.action==='plus'){
@@ -3791,17 +3807,6 @@
     </div>
   </div>
 </div>
-
-<script>
-  // The holiday schedule banner disappears on its own after the last closed day.
-  (function(){
-    const banner = document.getElementById('holidayBanner');
-    if (!banner) return;
-    const az = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Phoenix' }));
-    const todayIso = az.getFullYear() + '-' + String(az.getMonth() + 1).padStart(2, '0') + '-' + String(az.getDate()).padStart(2, '0');
-    if (todayIso > '2026-12-27') banner.remove();
-  })();
-</script>
 
 <script>
   (function(){
