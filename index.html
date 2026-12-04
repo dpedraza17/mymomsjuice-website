@@ -270,6 +270,11 @@
   .bq.has-qty .bq-step{display:flex;}
   .bq .qbtn{width:38px; height:38px; border-color:var(--dark); background:#fff; color:var(--dark);}
   .bq .qty{font-size:20px;}
+  /* Unavailable flavors: fade the photo and text, but keep the date on the button easy to read. */
+  #builderGrid .flavor-check.unavailable{opacity:1; filter:none;}
+  #builderGrid .unavailable .fc-photo, #builderGrid .unavailable .fc-info{opacity:0.42; filter:grayscale(0.7);}
+  #builderGrid .unavailable .bq{background:#D5D9D2;}
+  #builderGrid .unavailable .bq-add{font-size:15.5px;}
   .builder-status{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
   .builder-status strong{font-family:'Space Mono',monospace;}
 
@@ -1988,6 +1993,33 @@
     });
   }
 
+  // The first later day (for the chosen delivery/pickup option) that has this flavor.
+  function nextDayFor(id){
+    const cur = getCurrentDay();
+    if(!cur) return null;
+    return getDayOptions().find(o => o.iso > cur.iso && lineAllowedOnDelivery(o, id, 'bottle')) || null;
+  }
+  function notAvailableLabel(id){
+    const d = nextDayFor(id);
+    return d ? `Not available until ${d.dayName.slice(0,3)}, ${d.shortDate}` : unavailableNote();
+  }
+  function offerAvailableDay(id){
+    const cur = getCurrentDay();
+    const next = nextDayFor(id);
+    const name = itemNameById(id);
+    showDayConflict({
+      title: `${name} isn't available for ${cur.dayName}, ${cur.dateStr} ${dayWord(cur)}`,
+      text: conflictReasonText(cur, [name]),
+      primaryLabel: next ? `Switch to ${next.dayName}, ${next.dateStr}` : 'Got it',
+      onPrimary: next ? ()=>{
+        const i = getDayOptions().findIndex(o => o.iso === next.iso);
+        if(i < 0) return;
+        if(mode === 'delivery') chooseDeliveryDay(i); else choosePickupDay(mode, i);
+      } : null,
+      secondaryLabel: next ? `Keep ${cur.dayName}, ${cur.dateStr}` : '',
+    });
+  }
+
   function renderBuilder(){
     builderGrid.innerHTML = '';
     const builderItems = [...items].sort((a,b)=>{
@@ -2003,7 +2035,7 @@
         ${it.img ? `<img class="fc-photo" src="${it.img}" width="334" height="900" loading="lazy" decoding="async" alt="${it.name} bottle">` : ''}
         <span class="fc-info"><strong>${it.name}</strong> — ${it.desc}${it.id==='pepino' && !na ? PEPINO_NOTE : ''}</span>
         <span class="bq${builderQty[it.id] ? ' has-qty' : ''}">
-          <button type="button" class="bq-add" data-action="plus" data-flavor="${it.id}" aria-label="Add ${it.name} to cart">Add to cart</button>
+          <button type="button" class="bq-add" data-action="plus" data-flavor="${it.id}" aria-label="${na ? `${it.name}: ${notAvailableLabel(it.id)}` : `Add ${it.name} to cart`}">${na ? notAvailableLabel(it.id) : 'Add to cart'}</button>
           <span class="bq-step">
             <button type="button" class="qbtn" data-action="minus" data-flavor="${it.id}" aria-label="Remove one ${it.name}">–</button>
             <span class="qty mono" id="bqty-${it.id}" aria-live="polite">${builderQty[it.id]||0}</span>
@@ -2238,6 +2270,10 @@
     if(!btn || btn.disabled) return;
     const id = btn.dataset.flavor;
     const current = builderQty[id] || 0;
+    if(btn.dataset.action==='plus' && isUnavailableForDay(id)){
+      offerAvailableDay(id);
+      return;
+    }
     if(btn.dataset.action==='plus'){
       if(builderTotal() >= 6) return;
       builderQty[id] = current + 1;
