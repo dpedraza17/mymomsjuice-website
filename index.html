@@ -258,6 +258,8 @@
   .flavor-check-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:16px;}
   .flavor-check{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:17px; line-height:1.4;}
   .flavor-check .fc-info{max-width:70%;}
+  .flavor-check .fc-photo{width:60px; height:auto; flex:none;}
+  .flavor-check .fc-photo + .fc-info{flex:1; min-width:0;}
   .flavor-check.disabled{opacity:0.5;}
   .builder-status{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
   .builder-status strong{font-family:'Space Mono',monospace;}
@@ -1433,7 +1435,7 @@
   const CHECKOUT_API_URL = "https://mymomsjuice-checkout-backend.onrender.com/api/create-checkout-session";
 
   const items = [
-    {id:'green', name:'Green Juice', desc:'Spinach, parsley, orange', cat:'juice', color:'var(--green)', emoji:'🥬', price:7},
+    {id:'green', name:'Green Juice', desc:'Spinach, parsley, orange', cat:'juice', color:'var(--green)', emoji:'🥬', price:7, img:'/images/green-juice-bottle.webp'},
     {id:'vampiro', name:'El Vampiro', desc:'Beets, carrot, orange', cat:'juice', color:'var(--magenta)', emoji:'🍠', price:7},
     {id:'mimosa', name:'Mimosa Juice', desc:'Fresh-squeezed orange juice', cat:'juice', color:'var(--orange)', emoji:'🍊', price:7},
     {id:'sunrise', name:'Citrus Sunrise', desc:'Fresh-squeezed rio red grapefruit & orange juice', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7},
@@ -2010,6 +2012,7 @@
       const na = isUnavailableForDay(it.id);
       row.className = 'flavor-check' + (na ? ' unavailable' : '');
       row.innerHTML = `
+        ${it.img ? `<img class="fc-photo" src="${it.img}" width="334" height="900" loading="lazy" decoding="async" alt="${it.name} bottle">` : ''}
         <span class="fc-info"><strong>${it.name}</strong> — ${it.desc}${it.id==='pepino' && !na ? PEPINO_NOTE : ''}</span>
         <span class="qty-controls" style="display:flex; align-items:center; gap:8px;">
           <button class="qbtn" data-action="minus" data-flavor="${it.id}">–</button>
