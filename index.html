@@ -1424,9 +1424,9 @@
     {id:'vampiro', name:'El Vampiro', desc:'Beets, carrot, orange', cat:'juice', color:'var(--magenta)', emoji:'🍠', price:7, img:'/images/el-vampiro-bottle.webp'},
     {id:'mimosa', name:'Mimosa Juice', desc:'Fresh-squeezed orange juice', cat:'juice', color:'var(--orange)', emoji:'🍊', price:7, img:'/images/mimosa-bottle.webp'},
     {id:'sunrise', name:'Citrus Sunrise', desc:'Fresh-squeezed rio red grapefruit & orange juice', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
-    {id:'grapefruit', name:'Fresh Grapefruit', desc:'Fresh-squeezed rio red grapefruit', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
     {id:'sonsfav', name:"The Son's Favorite", desc:'Orange & carrot', cat:'juice', color:'var(--orange)', emoji:'🥕', price:7, img:'/images/sons-favorite-bottle.webp'},
     {id:'watermelon', name:'Watermelon', desc:'Fresh watermelon, nothing else', cat:'juice', color:'var(--magenta)', emoji:'🍉', price:7, img:'/images/watermelon-bottle.webp'},
+    {id:'grapefruit', name:'Fresh Grapefruit', desc:'Fresh-squeezed rio red grapefruit', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
     {id:'pepino', name:'Agua de Pepino con Limón', desc:'Cucumber, lime, agave', cat:'juice', color:'var(--green)', emoji:'🥒', price:7, img:'/images/pepino-limon-bottle.webp'},
     {id:'horchatalatte', name:'Horchata Latte', desc:'Horchata made from scratch w/ 2 shots of espresso', gallonDesc:'Horchata made from scratch with espresso. Pour your own iced coffee every morning!', cat:'horchata', color:'var(--tan)', emoji:'☕', price:7, img:'/images/horchata-latte-bottle.webp'},
     {id:'horchata', name:"My Mom's Horchata", desc:'Traditional horchata, homemade style', cat:'horchata', color:'var(--tan)', emoji:'🌾', price:7, img:'/images/moms-horchata-bottle.webp'},
@@ -1449,7 +1449,7 @@
   // Gallons & Half Gallons — same 12-item menu. Keyed as
   // `${flavorId}_gallon` / `${flavorId}_half` -> qty, same flat-map pattern
   // as the regular item cart.
-  const GALLON_FLAVOR_IDS = ['green','vampiro','mimosa','sunrise','grapefruit','sonsfav','watermelon','pepino','horchata','horchatalatte','strawhorchata','stlemonade'];
+  const GALLON_FLAVOR_IDS = ['green','vampiro','mimosa','sunrise','sonsfav','watermelon','grapefruit','pepino','horchata','horchatalatte','strawhorchata','stlemonade'];
   const GALLON_PRICE = 30;
   const HALF_GALLON_PRICE = 19;
   const MIMOSA_GALLON_SALE_PRICE = 20; // sale price — must match server.js
