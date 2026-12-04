@@ -1185,6 +1185,7 @@
         <ul>
           <li>Wed–Fri: 8am–5pm, Sat: 8am–3pm, Sun: 10am–3pm</li>
           <li>Stop by anytime during business hours to purchase whatever's in stock</li>
+          <li>Pickup orders are due Thursday night for Friday, Friday at 8pm for Saturday and Saturday at 8pm for Sunday. For Saturday and Sunday, only our 7 main juice bottles can be ordered after Thursday night.</li>
         </ul>
       </div>
       <div class="find-card" id="popupCard">
@@ -1316,7 +1317,7 @@
       Choose your pickup day:
         <div class="delivery-toggle" id="pickupToggle" role="radiogroup" aria-label="Pickup day"></div>
         <div class="delivery-hint">Tap a day to choose</div>
-      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">The Kitchen's Market<br>2655 W Guadalupe Rd Suite 13, Mesa, AZ<br>Fri 8am–5pm · Sat 8am–3pm · Sun 10am–3pm</div>
+      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">The Kitchen's Market<br>2655 W Guadalupe Rd Suite 13, Mesa, AZ<br>Fri 8am–5pm · Sat 8am–3pm · Sun 10am–3pm<br>Order by Thu night for Fri, Fri 8pm for Sat, Sat 8pm for Sun (Sat &amp; Sun after Thu night: 7 main juices only)</div>
     </div>
     <div id="popupEstimate" style="display:none; margin-bottom:18px; background:var(--yellow); color:var(--dark); border-radius:10px; padding:14px 16px; text-align:center; font-weight:700; font-size:16px; line-height:1.4;">
       Choose your pickup day:
@@ -2924,13 +2925,13 @@
 
   // Pickup days (Mesa, 83rd Ave pop-up, 16th St pop-up). The customer picks
   // one of the next four open days, like delivery. Cutoffs (Arizona time):
-  //   Mesa:     Thursday 11:59pm before that weekend.
-  //   Pop-ups:  Saturday — Friday 8pm;
+  //   Mesa Friday: Thursday 11:59pm.
+  //   Mesa & pop-ups:  Saturday — Friday 8pm;
   //             Sunday — Saturday 8pm.
   // Matches pickupCutoff / pickupOptions in server.js — keep both in sync.
   function pickupCutoff(kind, d){
-    if(kind === 'pickup'){
-      return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 3) % 7), 23, 59, 59); // Thursday
+    if(kind === 'pickup' && d.getDay() === 5){
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 23, 59, 59); // Thursday night
     }
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 20, 0, 0); // night before at 8pm
   }
@@ -3023,7 +3024,7 @@
     popupCard.classList.remove('active');
     popup16Card.classList.remove('active');
     if(mode==='pickup'){
-      modeNote.textContent = "The Kitchen's Market, 2655 W Guadalupe Rd, Mesa · order by Thursday night";
+      modeNote.textContent = "The Kitchen's Market, 2655 W Guadalupe Rd, Mesa · order by Thu night (Fri), Fri 8pm (Sat) or Sat 8pm (Sun)";
       pickupCard.classList.add('active');
     } else if(mode==='delivery'){
       modeNote.textContent = ''; // delivery timing is explained in the day picker and cart
