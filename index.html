@@ -462,10 +462,12 @@
   .build-card h3{font-size:24px;}
   .build-btn{background:var(--yellow); color:var(--dark); font-size:18px; padding:16px 22px; width:100%;}
   #builderContent{margin-top:14px;}
+  .build-card{margin-top:0;}
+  .build-card #builderGrid .flavor-check{background:var(--card);}
+  @media (max-width:480px){ #sixpack .builder{padding:10px;} #sixpack .build-card{padding:14px 10px;} }
   .preset-packs{margin-top:26px;}
   .preset-grid{grid-template-columns:repeat(2,1fr);}
   .preset-packs{margin-top:0;}
-  .build-card{margin-top:12px;}
   @media (max-width:820px){ .preset-grid{grid-template-columns:1fr;} }
 
   /* ---- Simpler layout ---- */
@@ -1024,33 +1026,18 @@
       </div>
     </div>
     <div class="builder" style="margin-top:0;">
-      <div class="preset-packs" id="presetPacks">
-        <p class="preset-head">Ready-made 6-packs — $36</p>
-        <div class="preset-grid">
-          <div class="preset-card">
-            <h3 class="display">Best Sellers 6-Pack</h3>
-            <p class="preset-desc">2 Green Juices, 2 El Vampiros, 2 The Son's Favorites</p>
-            <button type="button" class="add-btn preset-add" data-preset="best">Add to order — $36</button>
-          </div>
-          <div class="preset-card">
-            <h3 class="display">Green &amp; Red 6-Pack</h3>
-            <p class="preset-desc">3 Green Juices, 3 El Vampiros</p>
-            <button type="button" class="add-btn preset-add" data-preset="greenred">Add to order — $36</button>
-          </div>
-        </div>
-      </div>
       <div class="build-card">
         <h3 class="display">Build your own 6-pack</h3>
         <p class="preset-desc">Pick up to 6 bottles total — any mix of flavors. $36</p>
         <button type="button" id="startBuilderBtn" class="add-btn build-btn" style="display:none;" aria-expanded="true" aria-controls="builderContent">Build your own 6-pack</button>
-      </div>
-      <div id="builderContent" style="display:block;">
         <div class="flavor-check-grid" id="builderGrid"></div>
         <div class="builder-status">
           <span><strong class="mono" id="builderCount">0</strong> / 6 flavors selected</span>
           <p id="sixPackAutoNote" style="margin:14px 0 0; font-size:15px; font-weight:700; text-align:center;">Pick any 6 bottles and your 6-pack is added to your order automatically.</p>
           
         </div>
+      </div>
+      <div id="builderContent" style="display:block;">
         <div class="flavor-check" id="shotBuilderCard" style="margin-top:36px; background:#E9D8B4; border-color:var(--line); color:var(--dark);">
           <span class="fc-info" style="color:var(--dark);"><strong>Add Immunity Shots?</strong> — Ginger &amp; fresh-squeezed orange. <span id="shotBuilderPrice">$5 ea</span></span>
           <span class="qty-controls" style="display:flex; align-items:center; gap:8px;">
@@ -1437,6 +1424,7 @@
     {id:'vampiro', name:'El Vampiro', desc:'Beets, carrot, orange', cat:'juice', color:'var(--magenta)', emoji:'🍠', price:7, img:'/images/el-vampiro-bottle.webp'},
     {id:'mimosa', name:'Mimosa Juice', desc:'Fresh-squeezed orange juice', cat:'juice', color:'var(--orange)', emoji:'🍊', price:7, img:'/images/mimosa-bottle.webp'},
     {id:'sunrise', name:'Citrus Sunrise', desc:'Fresh-squeezed rio red grapefruit & orange juice', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
+    {id:'grapefruit', name:'Fresh Grapefruit', desc:'Fresh-squeezed rio red grapefruit', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
     {id:'sonsfav', name:"The Son's Favorite", desc:'Orange & carrot', cat:'juice', color:'var(--orange)', emoji:'🥕', price:7, img:'/images/sons-favorite-bottle.webp'},
     {id:'watermelon', name:'Watermelon', desc:'Fresh watermelon, nothing else', cat:'juice', color:'var(--magenta)', emoji:'🍉', price:7, img:'/images/watermelon-bottle.webp'},
     {id:'pepino', name:'Agua de Pepino con Limón', desc:'Cucumber, lime, agave', cat:'juice', color:'var(--green)', emoji:'🥒', price:7, img:'/images/pepino-limon-bottle.webp'},
@@ -1444,7 +1432,6 @@
     {id:'horchata', name:"My Mom's Horchata", desc:'Traditional horchata, homemade style', cat:'horchata', color:'var(--tan)', emoji:'🌾', price:7, img:'/images/moms-horchata-bottle.webp'},
     {id:'strawhorchata', name:'Strawberry Horchata', desc:'Homemade horchata with fresh strawberry', cat:'horchata', color:'var(--magenta)', emoji:'🍓', price:7, img:'/images/strawberry-horchata-bottle.webp'},
     {id:'stlemonade', name:'Strawberry Lemonade', desc:'Fresh-squeezed lemons, real strawberries, agave', cat:'lemonade', color:'var(--yellow)', emoji:'🍓', price:7, img:'/images/strawberry-lemonade-bottle.webp'},
-    {id:'grapefruit', name:'Fresh Grapefruit', desc:'Fresh-squeezed rio red grapefruit', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
   ];
 
   const cart = {};
@@ -2004,8 +1991,6 @@
   function renderBuilder(){
     builderGrid.innerHTML = '';
     const builderItems = [...items].sort((a,b)=>{
-      if(a.id === 'grapefruit') return 1;
-      if(b.id === 'grapefruit') return -1;
       if(a.id === 'pepino') return 1;
       if(b.id === 'pepino') return -1;
       return 0;
@@ -2036,8 +2021,6 @@
       .map(id => items.find(it => it.id === id))
       .filter(Boolean)
       .sort((a,b)=>{
-      if(a.id === 'grapefruit') return 1;
-      if(b.id === 'grapefruit') return -1;
         if(a.id === 'pepino') return 1;
         if(b.id === 'pepino') return -1;
         return 0;
@@ -3215,24 +3198,6 @@
     // Re-render the cart so the delivery fee line/total reflect the fee
     // tier for whatever zip is currently typed in.
     if(mode === 'delivery') updateCartUI();
-  });
-
-  // Ready-made 6-packs: each is added as a normal 6-pack (same flavor map the
-  // builder produces), so the cart, checkout and backend need no changes.
-  const PRESET_PACKS = {
-    best:     { name:'Best Sellers 6-pack',  flavors:{ green:2, vampiro:2, sonsfav:2 } },
-    greenred: { name:'Green & Red 6-pack',   flavors:{ green:3, vampiro:3 } },
-  };
-  document.querySelectorAll('.preset-add').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const p = PRESET_PACKS[btn.dataset.preset];
-      if(!p) return;
-      sixPacks.push({ ...p.flavors });
-      flashAdded(btn, 'Added to order!');
-      showAddedToast(`${p.name} added to order`, 4000);
-      updateCartUI();
-      moveToOtherDayIfNeeded();
-    });
   });
 
   function setBuilderOpen(open){
