@@ -261,6 +261,15 @@
   .flavor-check .fc-photo{width:60px; height:auto; flex:none;}
   .flavor-check .fc-photo + .fc-info{flex:1; min-width:0;}
   .flavor-check.disabled{opacity:0.5;}
+  #builderGrid .flavor-check{flex-wrap:wrap; align-content:space-between;}
+  #builderGrid .fc-info{flex:1 1 0; max-width:none; min-width:0;}
+  .bq{flex:1 1 100%; display:flex; height:48px; background:var(--yellow); color:var(--dark); border-radius:999px; overflow:hidden;}
+  .bq-add{flex:1; border:none; background:transparent; color:var(--dark); font-weight:800; font-size:17px;}
+  .bq-step{display:none; flex:1; align-items:center; justify-content:space-between; padding:0 6px;}
+  .bq.has-qty .bq-add{display:none;}
+  .bq.has-qty .bq-step{display:flex;}
+  .bq .qbtn{width:38px; height:38px; border-color:var(--dark); background:#fff; color:var(--dark);}
+  .bq .qty{font-size:20px;}
   .builder-status{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
   .builder-status strong{font-family:'Space Mono',monospace;}
 
@@ -1436,18 +1445,18 @@
 
   const items = [
     {id:'green', name:'Green Juice', desc:'Spinach, parsley, orange', cat:'juice', color:'var(--green)', emoji:'🥬', price:7, img:'/images/green-juice-bottle.webp'},
-    {id:'vampiro', name:'El Vampiro', desc:'Beets, carrot, orange', cat:'juice', color:'var(--magenta)', emoji:'🍠', price:7},
-    {id:'mimosa', name:'Mimosa Juice', desc:'Fresh-squeezed orange juice', cat:'juice', color:'var(--orange)', emoji:'🍊', price:7},
-    {id:'sunrise', name:'Citrus Sunrise', desc:'Fresh-squeezed rio red grapefruit & orange juice', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7},
+    {id:'vampiro', name:'El Vampiro', desc:'Beets, carrot, orange', cat:'juice', color:'var(--magenta)', emoji:'🍠', price:7, img:'/images/el-vampiro-bottle.webp'},
+    {id:'mimosa', name:'Mimosa Juice', desc:'Fresh-squeezed orange juice', cat:'juice', color:'var(--orange)', emoji:'🍊', price:7, img:'/images/mimosa-bottle.webp'},
+    {id:'sunrise', name:'Citrus Sunrise', desc:'Fresh-squeezed rio red grapefruit & orange juice', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7, img:'/images/citrus-sunrise-bottle.webp'},
     {id:'grapefruit', name:'Fresh Grapefruit', desc:'Fresh-squeezed rio red grapefruit', cat:'juice', color:'var(--yellow)', emoji:'🍋', price:7},
-    {id:'sonsfav', name:"The Son's Favorite", desc:'Orange & carrot', cat:'juice', color:'var(--orange)', emoji:'🥕', price:7},
-    {id:'watermelon', name:'Watermelon', desc:'Fresh watermelon, nothing else', cat:'juice', color:'var(--magenta)', emoji:'🍉', price:7},
-    {id:'pepino', name:'Agua de Pepino con Limón', desc:'Cucumber, lime, agave', cat:'juice', color:'var(--green)', emoji:'🥒', price:7},
-    {id:'horchatalatte', name:'Horchata Latte', desc:'Horchata made from scratch w/ 2 shots of espresso', gallonDesc:'Horchata made from scratch with espresso. Pour your own iced coffee every morning!', cat:'horchata', color:'var(--tan)', emoji:'☕', price:7},
-    {id:'horchata', name:"My Mom's Horchata", desc:'Traditional horchata, homemade style', cat:'horchata', color:'var(--tan)', emoji:'🌾', price:7},
+    {id:'sonsfav', name:"The Son's Favorite", desc:'Orange & carrot', cat:'juice', color:'var(--orange)', emoji:'🥕', price:7, img:'/images/sons-favorite-bottle.webp'},
+    {id:'watermelon', name:'Watermelon', desc:'Fresh watermelon, nothing else', cat:'juice', color:'var(--magenta)', emoji:'🍉', price:7, img:'/images/watermelon-bottle.webp'},
+    {id:'pepino', name:'Agua de Pepino con Limón', desc:'Cucumber, lime, agave', cat:'juice', color:'var(--green)', emoji:'🥒', price:7, img:'/images/pepino-limon-bottle.webp'},
+    {id:'horchatalatte', name:'Horchata Latte', desc:'Horchata made from scratch w/ 2 shots of espresso', gallonDesc:'Horchata made from scratch with espresso. Pour your own iced coffee every morning!', cat:'horchata', color:'var(--tan)', emoji:'☕', price:7, img:'/images/horchata-latte-bottle.webp'},
+    {id:'horchata', name:"My Mom's Horchata", desc:'Traditional horchata, homemade style', cat:'horchata', color:'var(--tan)', emoji:'🌾', price:7, img:'/images/moms-horchata-bottle.webp'},
     {id:'chatamatcha', name:'Chata Matcha', desc:'Ceremonial grade matcha & traditional horchata', cat:'horchata', color:'var(--green)', emoji:'🍵', price:7},
-    {id:'strawhorchata', name:'Strawberry Horchata', desc:'Homemade horchata with fresh strawberry', cat:'horchata', color:'var(--magenta)', emoji:'🍓', price:7},
-    {id:'stlemonade', name:'Strawberry Lemonade', desc:'Fresh-squeezed lemons, real strawberries, agave', cat:'lemonade', color:'var(--yellow)', emoji:'🍓', price:7},
+    {id:'strawhorchata', name:'Strawberry Horchata', desc:'Homemade horchata with fresh strawberry', cat:'horchata', color:'var(--magenta)', emoji:'🍓', price:7, img:'/images/strawberry-horchata-bottle.webp'},
+    {id:'stlemonade', name:'Strawberry Lemonade', desc:'Fresh-squeezed lemons, real strawberries, agave', cat:'lemonade', color:'var(--yellow)', emoji:'🍓', price:7, img:'/images/strawberry-lemonade-bottle.webp'},
   ];
 
   const cart = {};
@@ -2014,10 +2023,13 @@
       row.innerHTML = `
         ${it.img ? `<img class="fc-photo" src="${it.img}" width="334" height="900" loading="lazy" decoding="async" alt="${it.name} bottle">` : ''}
         <span class="fc-info"><strong>${it.name}</strong> — ${it.desc}${it.id==='pepino' && !na ? PEPINO_NOTE : ''}</span>
-        <span class="qty-controls" style="display:flex; align-items:center; gap:8px;">
-          <button class="qbtn" data-action="minus" data-flavor="${it.id}">–</button>
-          <span class="qty mono" id="bqty-${it.id}">0</span>
-          <button class="qbtn" data-action="plus" data-flavor="${it.id}">+</button>
+        <span class="bq${builderQty[it.id] ? ' has-qty' : ''}">
+          <button type="button" class="bq-add" data-action="plus" data-flavor="${it.id}" aria-label="Add ${it.name} to cart">Add to cart</button>
+          <span class="bq-step">
+            <button type="button" class="qbtn" data-action="minus" data-flavor="${it.id}" aria-label="Remove one ${it.name}">–</button>
+            <span class="qty mono" id="bqty-${it.id}" aria-live="polite">${builderQty[it.id]||0}</span>
+            <button type="button" class="qbtn" data-action="plus" data-flavor="${it.id}" aria-label="Add one ${it.name}">+</button>
+          </span>
         </span>
       `;
       builderGrid.appendChild(row);
@@ -2243,7 +2255,7 @@
   }
 
   builderGrid.addEventListener('click', (e)=>{
-    const btn = e.target.closest('.qbtn');
+    const btn = e.target.closest('.qbtn, .bq-add');
     if(!btn || btn.disabled) return;
     const id = btn.dataset.flavor;
     const current = builderQty[id] || 0;
@@ -2254,6 +2266,7 @@
       builderQty[id] = Math.max(0, current - 1);
     }
     document.getElementById('bqty-'+id).textContent = builderQty[id];
+    btn.closest('.bq').classList.toggle('has-qty', builderQty[id] > 0);
     document.getElementById('builderCount').textContent = builderTotal();
     clearTimeout(builderGrid._autoAdd);
     if(builderTotal() === 6){
@@ -2272,7 +2285,7 @@
     Object.keys(builderQty).forEach(id=>{
       builderQty[id] = 0;
       const el = document.getElementById('bqty-'+id);
-      if(el) el.textContent = 0;
+      if(el){ el.textContent = 0; el.closest('.bq').classList.remove('has-qty'); }
     });
     document.getElementById('builderCount').textContent = 0;
     showAddedToast('6-pack added to order', 4000);
