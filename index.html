@@ -538,6 +538,8 @@
   #menuItems .item-photo{display:block; width:auto; height:110px; max-width:100%; object-fit:contain; margin:0 auto 4px;}
   #menuGrid{grid-template-columns:repeat(2,minmax(0,1fr));}
   @media (min-width:640px){ #menuGrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  #shotBuilderCard .shot-photo{width:auto; height:80px; flex:none;}
+  #shotBuilderCard .shot-photo + .fc-info{flex:1; min-width:0; max-width:none;}
 </style>
 <script type="application/ld+json">
 {
@@ -1022,6 +1024,7 @@
       </div>
       <div id="builderContent" style="display:block;">
         <div class="flavor-check" id="shotBuilderCard" style="margin-top:36px; background:#E9D8B4; border-color:var(--line); color:var(--dark);">
+          <img class="shot-photo" src="/images/immunity-shot-bottle.webp" width="190" height="600" loading="lazy" decoding="async" alt="My Mom's Immunity Shot bottle">
           <span class="fc-info" style="color:var(--dark);"><strong>Add Immunity Shots?</strong> — Ginger &amp; fresh-squeezed orange. <span id="shotBuilderPrice">$5 ea</span></span>
           <span class="qty-controls" style="display:flex; align-items:center; gap:8px;">
             <button class="qbtn" data-action="minus" data-id="shot" style="border-color:var(--dark); background:#fff; color:var(--dark);">–</button>
