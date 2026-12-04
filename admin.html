@@ -1669,7 +1669,7 @@ Thank you so much!`;
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 23, 59, 59);
   }
   function moPickupCutoff(kind, d){
-    if (kind === 'pickup') return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 3) % 7), 23, 59, 59); // Thursday
+    if (kind === 'pickup' && d.getDay() === 5) return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 23, 59, 59); // Thursday night
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 20, 0, 0);
   }
   function moDateOptions(mode){
