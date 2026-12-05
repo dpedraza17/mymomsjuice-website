@@ -168,6 +168,7 @@
   th.sortable{cursor:pointer; user-select:none;}
   th.sortable:hover{color:var(--tan);}
   .sort-arrow{display:inline-block; margin-left:4px; font-size:10px;}
+  .text-btn{display:inline-block; text-decoration:none; padding:6px 12px; margin-left:8px; white-space:nowrap;}
   .row-delete{background:none; border:none; color:var(--warn); font-size:16px; padding:2px 6px;}
   .pagination{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px;}
   .pagination button{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; font-weight:700; font-size:13px;}
@@ -729,25 +730,37 @@
     if (d.length === 11 && d.startsWith('1')) return '+' + d;
     return String(phone || '').replace(/[^\d+]/g, '');
   }
+  // Three wordings of the same text, so every customer isn't sent identical
+  // messages. To change the message, edit all three.
+  const CUSTOMER_TEXTS = [
+    name => `Hey${name}! 👋 It's David from My Mom's Juice 🍊\n\nI know right now things are a little hectic with the holidays 🎄 but I wanted to send you a quick heads up for January.\n\nJanuary is a very busy month for us. We will be having a big sale in January, so we wanted to let you know ahead of time! 🎉\n\nStay on the lookout for more information 👀 I'll be announcing the sale at the end of December.\n\nThank you so much for your support this year 🙏 We hope to see you soon.\n\nIf we don't see you before the year ends, we hope you have a very Merry Christmas and we will see you next year! 🎄`,
+    name => `Hi${name} 😊 David here with My Mom's Juice.\n\nI know the holidays have things a bit hectic right now 🎁 so here's a quick heads up about January.\n\nIt's a really busy month for us, and we're going to have a big sale in January, so we wanted to let you know early! 🥳🍉\n\nKeep an eye out for more details 📣 I'll announce the sale at the end of December.\n\nWe're so thankful for your support this year ❤️ Hope to see you soon!\n\nIf we don't catch you before the year is over, have a very Merry Christmas 🎅 and we'll see you next year!`,
+    name => `Hello${name}! 🧃 This is David at My Mom's Juice.\n\nWith all the holiday craziness right now ✨ I just wanted to give you a quick heads up.\n\nJanuary gets very busy for us, and we'll be running a big January sale, so we wanted you to know ahead of time 🍋🙌\n\nBe on the lookout for more info 🔔 I'll be sharing the sale announcement at the end of December.\n\nThanks so much for supporting us this year 💚 We hope we get to see you soon.\n\nIf not before the year wraps up, we wish you a very Merry Christmas ⭐ and we'll see you in the new year!`,
+  ];
+  // Picked from the phone number, so a customer always gets the same version.
+  function customerTextVersion(phone){
+    const d = String(phone || '').replace(/\D/g, '').slice(-10);
+    let h = 0;
+    for (const ch of d) h = (h * 31 + Number(ch)) % 1000003;
+    return h % CUSTOMER_TEXTS.length;
+  }
+  function greetingName(firstName){
+    let n = String(firstName || '').trim().split(/\s+/)[0];
+    if (!n) return '';
+    if (n === n.toLowerCase() || n === n.toUpperCase()) n = n.charAt(0).toUpperCase() + n.slice(1).toLowerCase();
+    return ' ' + n;
+  }
   function checkInSmsHref(phone, firstName){
     const digits = smsNumber(phone);
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const message = `Hey just wanted to let you know we are now delivering Saturdays and Sundays! We hope this works better for you.
-
-My mom or I do all of our deliveries! It’s been that way since day 1 over 5 years ago.
-
-Order online at mymomsjuice.com
-Thank you so much!`;
+    const message = CUSTOMER_TEXTS[customerTextVersion(phone)](greetingName(firstName));
     return `sms:${digits}${isIOS ? '&' : '?'}body=${encodeURIComponent(message)}`;
   }
   function phoneLinkPlain(phone, firstName){
     if (!phone) return '—';
     const digits = phone.replace(/[^\d+]/g, '');
-    // "Text" button removed from the Customers tab for now (checkInSmsHref is
-    // kept above so it can be re-added easily).
-    return `<a href="tel:${escAttr(digits)}" style="color:var(--orange);">${phone}</a>`;
+    return `<a href="tel:${escAttr(digits)}" style="color:var(--orange);">${phone}</a> <a class="btn text-btn" href="${escAttr(checkInSmsHref(phone, firstName))}">💬 Text</a>`;
   }
-
   // Pre-filled text templates per order type — customer just has to hit
   // send. iOS and Android use different separators before the body param
   // (& vs ?), so we detect platform to pick the right one.
