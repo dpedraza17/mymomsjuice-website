@@ -2482,10 +2482,14 @@
       rows.push({type:'sticks', key:'sticks', qty:extras.sticks, total:extras.sticks*STICK_PRICE, label:`Mama Bear Hydration Single Stick <span class="cart-unit">$${STICK_PRICE} ea</span>`});
     }
     if(mode === 'delivery' && totalCount() > 0){
+      const zipKnown = hasDeliveryZip();
       const feePrice = qualifiesForFreeDelivery()
         ? `<span class="fee-strike">$${currentDeliveryFee().toFixed(2)}</span>FREE`
-        : `$${currentDeliveryFee().toFixed(2)}`;
-      rows.push({type:'fee', key:'deliveryFee', label:'Delivery Fee', priceHtml:feePrice, noRemove:true});
+        : (zipKnown ? `$${currentDeliveryFee().toFixed(2)}` : `from $${currentDeliveryFee().toFixed(2)}`);
+      const feeLabel = zipKnown
+        ? `Delivery Fee <span class="cart-unit">(ZIP ${document.getElementById('custZip').value.trim()})</span>`
+        : `Delivery Fee <span class="cart-unit">— $6 to $12 depending on your ZIP. Enter your address to see yours.</span>`;
+      rows.push({type:'fee', key:'deliveryFee', label:feeLabel, priceHtml:feePrice, noRemove:true});
     }
     const cartIsEmpty = totalCount() === 0;
     const summaryHeading = document.createElement('div');
@@ -2760,6 +2764,9 @@
   // Returns the delivery fee in dollars for whatever zip is currently
   // entered in the address form. Falls back to the standard DELIVERY_FEE
   // when no zip has been entered yet.
+  function hasDeliveryZip(){
+    return /^\d{5}$/.test(((document.getElementById('custZip') || {}).value || '').trim());
+  }
   function currentDeliveryFee(){
     const zip = (document.getElementById('custZip') || {}).value?.trim() || '';
     if(DELIVERY_FEE_ZONE_12.has(zip)) return 12;
@@ -3297,8 +3304,20 @@
     warning.style.display = (zip.length === 5 && !ALLOWED_DELIVERY_ZIPS.has(zip)) ? 'block' : 'none';
     // Re-render the cart so the delivery fee line/total reflect the fee
     // tier for whatever zip is currently typed in.
+    // Tell the customer when their ZIP changes the fee, so it isn't missed.
+    const before = lastShownDeliveryFee;
     if(mode === 'delivery') updateCartUI();
+    if(zip.length === 5 && ALLOWED_DELIVERY_ZIPS.has(zip)){
+      const fee = currentDeliveryFee();
+      if(fee !== before && !qualifiesForFreeDelivery() && totalCount() > 0){
+        showAddedToast(`Delivery to ${zip} is $${fee}. Your total was updated.`, 4500);
+      }
+      lastShownDeliveryFee = fee;
+    } else {
+      lastShownDeliveryFee = DELIVERY_FEE;
+    }
   });
+  let lastShownDeliveryFee = DELIVERY_FEE;
 
   function setBuilderOpen(open){
     const bc = document.getElementById('builderContent');
