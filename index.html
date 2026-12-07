@@ -289,6 +289,13 @@
   .detox-card.gallon-card .item-desc{color:rgba(255,255,255,0.85);}
   .detox-card.gallon-card .mono{color:#fff;}
   .detox-price{font-family:'Space Mono',monospace; font-size:22px; font-weight:700;}
+  .detox-price .was-price{font-size:0.75em; opacity:.65; font-weight:400; text-decoration-thickness:2px;}
+  .detox-price .now-price{color:#B3261E;}
+  .detox-card.featured .detox-price .now-price{color:#fff;}
+  .sale-banner{background:#B3261E; color:#fff; text-align:center; padding:20px 16px;}
+  .sale-banner .wrap{display:flex; align-items:center; justify-content:center; gap:14px 18px; flex-wrap:wrap;}
+  .sale-banner strong{font-size:26px; line-height:1.2;}
+  .sale-banner a{background:var(--yellow); color:var(--dark); font-weight:800; text-decoration:none; padding:14px 28px; border-radius:999px; font-size:19px;}
   .detox-card .add-btn{font-size:16px; padding:12px 20px;}
   /* Cleanse options: compact boxes, no green outline */
   #detox .detox-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px;}
@@ -956,6 +963,7 @@
 </section>
 
 
+<div class="sale-banner"><div class="wrap"><strong>🎉 25% OFF all juice cleanses!</strong><a href="#detox">Shop the cleanse sale ↓</a></div></div>
 <div class="lineup-photo"><div class="wrap"><img src="/images/my-moms-juice-bottle-lineup.webp" width=1600 height=558 alt="Our full lineup of fresh-pressed juices, horchata and lemonade in labeled bottles with orange caps"></div></div>
 
 <div class="findus-strip"><div class="wrap"><a href="#find-us" class="btn findus-btn">📍 Where to find us</a><a href="sms:+14808750690" class="btn findus-btn contactus-btn">💬 Text us</a></div></div>
@@ -1087,33 +1095,33 @@
         <span class="pill">Beginner</span>
         <h3 class="display" style="font-size:20px;">1-Day Cleanse</h3>
         <p class="item-desc">5 bottles + 1 immunity shot.</p>
-        <div class="detox-price mono">$40</div>
-        <button class="add-btn" data-detox="1" data-price="40">Add to order</button>
+        <div class="detox-price mono"><s class="was-price">$40</s> <span class="now-price">$30</span></div>
+        <button class="add-btn" data-detox="1" data-price="30">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">2-Day Cleanse</h3>
         <p class="item-desc">10 bottles + 2 immunity shots.</p>
-        <div class="detox-price mono">$80</div>
-        <button class="add-btn" data-detox="2" data-price="80">Add to order</button>
+        <div class="detox-price mono"><s class="was-price">$80</s> <span class="now-price">$60</span></div>
+        <button class="add-btn" data-detox="2" data-price="60">Add to order</button>
       </div>
       <div class="detox-card featured">
         <span class="pill">Most popular</span>
         <h3 class="display" style="font-size:20px;">3-Day Cleanse</h3>
         <p class="item-desc">15 bottles + 3 immunity shots.</p>
-        <div class="detox-price mono">$115</div>
-        <button class="add-btn" data-detox="3" data-price="115" style="background:#fff; color:var(--orange);">Add to order</button>
+        <div class="detox-price mono"><s class="was-price">$115</s> <span class="now-price">$86.25</span></div>
+        <button class="add-btn" data-detox="3" data-price="86.25" style="background:#fff; color:var(--orange);">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">4-Day Cleanse</h3>
         <p class="item-desc">20 bottles + 4 immunity shots.</p>
-        <div class="detox-price mono">$145</div>
-        <button class="add-btn" data-detox="4" data-price="145">Add to order</button>
+        <div class="detox-price mono"><s class="was-price">$145</s> <span class="now-price">$108.75</span></div>
+        <button class="add-btn" data-detox="4" data-price="108.75">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">5-Day Cleanse</h3>
         <p class="item-desc">25 bottles + 5 immunity shots.</p>
-        <div class="detox-price mono">$170</div>
-        <button class="add-btn" data-detox="5" data-price="170">Add to order</button>
+        <div class="detox-price mono"><s class="was-price">$170</s> <span class="now-price">$127.50</span></div>
+        <button class="add-btn" data-detox="5" data-price="127.50">Add to order</button>
       </div>
     </div>
   </div>
@@ -1618,7 +1626,8 @@
     if (!moveToOtherDayIfNeeded()) openCart();
   }
   // Detox price by length, so a reordered cleanse keeps the right price.
-  const DETOX_PRICE_BY_DAYS = { 1:40, 2:80, 3:115, 4:145, 5:170 };
+  // 25% off sale prices (regular: 40, 80, 115, 145, 170).
+  const DETOX_PRICE_BY_DAYS = { 1:30, 2:60, 3:86.25, 4:108.75, 5:127.5 };
 
   function sixPackLabel(flavorMap){
     return Object.entries(flavorMap).map(([id,qty])=>{
