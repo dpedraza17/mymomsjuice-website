@@ -147,7 +147,7 @@
   .findus-strip .findus-btn{display:inline-block; border:none; background:var(--yellow); color:var(--dark); font-weight:400; text-transform:uppercase; letter-spacing:.04em; font-size:21px; padding:15px 36px; border-radius:999px; text-decoration:none; box-shadow:0 3px 0 rgba(0,0,0,.35);}
   .findus-strip .contactus-btn{display:table; margin:14px auto 0;}
   .findus-strip .findus-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.35);}
-  #find-us{scroll-margin-top:130px;}
+  #find-us{scroll-margin-top:165px;}
   .mode-bar{border-top:3px solid var(--orange); border-bottom:none; background:var(--dark); padding:16px 0; scroll-margin-top:130px;}
   .mode-inner{max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:center;}
   .mode-label{font-size:32px; font-weight:900; color:#fff; letter-spacing:0.3px;}
@@ -473,7 +473,8 @@
   .jump-nav .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
   .jump-nav .chip{margin:0; text-decoration:none; background:var(--dark); border-color:var(--dark); color:#fff; font-size:14px; padding:10px 16px;}
   .jump-nav .chip:hover{background:var(--orange); border-color:var(--orange);}
-  section[id]{scroll-margin-top:130px;}
+  section[id]{scroll-margin-top:165px;}
+  #detox, #gallons{scroll-margin-top:205px;}
   .build-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; margin-bottom:6px;}
   .build-card h3{font-size:24px;}
   .build-btn{background:var(--yellow); color:var(--dark); font-size:18px; padding:16px 22px; width:100%;}
@@ -499,7 +500,7 @@
   #cartModeBar .mode-inner{align-items:center;}
   .shots-jump{display:block; text-align:center; background:var(--yellow); color:var(--dark); font-weight:800; font-size:17px; text-decoration:none; padding:14px 20px; border-radius:999px; margin:0 0 16px; box-shadow:0 3px 0 rgba(0,0,0,.35);}
   .shots-jump:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.35);}
-  #shotBuilderCard{scroll-margin-top:130px;}
+  #shotBuilderCard{scroll-margin-top:175px;}
   #sixpack .section-head{justify-content:center; text-align:center;}
   .jump-nav{padding:10px 0 14px;}
   .jump-nav .wrap{gap:6px; flex-wrap:wrap; justify-content:center;}
@@ -1027,7 +1028,7 @@
         <p class="mode-label" style="margin:0 0 8px;">Step 3 — Choose your juice</p>
 <nav class="jump-nav" aria-label="Jump to a section">
   <div class="wrap">
-    <a class="chip" href="#sixpack">6-Packs</a>
+    <a class="chip" href="#sixpackTitle">6-Packs</a>
     <a class="chip" href="#shotBuilderCard">Immunity shots</a>
     <a class="chip" href="#" id="jumpSingles">Single bottles</a>
     <a class="chip" href="#detox">Cleanses</a>
@@ -1056,7 +1057,7 @@
   </div>
 </section>
         <hr class="six-divider" style="margin-top:28px;">
-        <h2 style="font-size:clamp(30px,5vw,44px);">6-packs — $36</h2>
+        <h2 id="sixpackTitle" style="font-size:clamp(30px,5vw,44px); scroll-margin-top:165px;">6-packs — $36</h2>
       </div>
     </div>
     <div class="builder" style="margin-top:0;">
@@ -1075,7 +1076,7 @@
         </div>
       </div>
       <div id="builderContent" style="display:block;">
-        <div class="flavor-check" id="shotBuilderCard" style="margin-top:36px; background:#E9D8B4; border-color:var(--line); color:var(--dark);">
+        <div class="flavor-check" id="shotBuilderCard" style="margin-top:36px; scroll-margin-top:175px; background:#E9D8B4; border-color:var(--line); color:var(--dark);">
           <img class="shot-photo" src="/images/immunity-shot-bottle.webp" width="190" height="600" loading="lazy" decoding="async" alt="My Mom's Immunity Shot bottle">
           <span class="fc-info" style="color:var(--dark);"><strong>Add Immunity Shots?</strong> — Ginger &amp; fresh-squeezed orange. <span id="shotBuilderPrice">$5 ea</span></span>
           <span class="qty-controls" style="display:flex; align-items:center; gap:8px;">
@@ -1095,7 +1096,7 @@
       <div id="singlesContent">
 
         <button type="button" id="jumpToExtraBottles" class="add-btn" style="display:none; text-align:center; padding:18px 32px; font-size:19px; width:100%; margin-top:16px; background:var(--yellow); color:var(--dark); box-sizing:border-box;">Add extra bottles to your order?</button>
-        <h3 class="display" style="font-size:min(clamp(30px,5vw,44px),6.1vw); margin:30px 0 4px; text-align:center; white-space:nowrap;">Single 16oz bottles — $7 each</h3>
+        <h3 class="display" id="singlesTitle" style="scroll-margin-top:165px; font-size:min(clamp(30px,5vw,44px),6.1vw); margin:30px 0 4px; text-align:center; white-space:nowrap;">Single 16oz bottles — $7 each</h3>
         <div class="menu-grid" id="menuGrid" style="margin-top:12px;">
           <div id="menuItems" style="display:contents"></div>
         </div>
@@ -3329,8 +3330,8 @@
     if(document.getElementById('builderContent').style.display === 'none') setBuilderOpen(true);
     const jb = document.getElementById('jumpToExtraBottles');
     if(jb && jb.style.display !== 'none') jb.click();
-    const g = document.getElementById('menuGrid');
-    if(g) g.scrollIntoView({behavior:'smooth', block:'start'});
+    const g = document.getElementById('singlesTitle') || document.getElementById('menuGrid');
+    if(g) window.jumpToEl(g);
   });
 
   (function backToTop(){
@@ -3830,6 +3831,40 @@
     const mo = new MutationObserver(sync);
     boxes.forEach(b => mo.observe(b, { attributes:true, attributeFilter:['style'] }));
     sync();
+  })();
+</script>
+<script>
+  // Jump buttons: scroll so the target sits a little below the sticky header
+  // (measured live, so it works whatever the header's height on this phone),
+  // then re-check once the smooth scroll and any late image loads settle.
+  (function(){
+    const GAP = 28;
+    const targetY = el => {
+      const hdr = document.querySelector('header');
+      const h = hdr ? hdr.getBoundingClientRect().height : 0;
+      return Math.max(0, el.getBoundingClientRect().top + window.scrollY - h - GAP);
+    };
+    window.jumpToEl = function(el){
+      if(!el) return;
+      window.scrollTo({ top: targetY(el), behavior: 'smooth' });
+      [700, 1400].forEach(ms => setTimeout(() => {
+        const y = targetY(el);
+        if(Math.abs(window.scrollY - y) > 6) window.scrollTo({ top: y, behavior: 'auto' });
+      }, ms));
+    };
+    const map = {
+      '#sixpackTitle':'sixpackTitle', '#shotBuilderCard':'shotBuilderCard', '#detox':'detox',
+      '#gallons':'gallons', '#find-us':'find-us'
+    };
+    document.addEventListener('click', function(e){
+      const a = e.target.closest('.jump-nav a[href^="#"], .sale-banner a[href^="#"], .findus-btn[href^="#"]');
+      if(!a || a.id === 'jumpSingles') return;
+      const id = map[a.getAttribute('href')];
+      const el = id && document.getElementById(id);
+      if(!el) return;
+      e.preventDefault();
+      window.jumpToEl(el);
+    });
   })();
 </script>
 </body>
