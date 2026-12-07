@@ -141,12 +141,14 @@
   .cart-btn{display:flex; align-items:center; gap:8px; background:var(--dark); color:#fff; border:none; border-radius:999px; padding:10px 16px; font-weight:700; font-size:14px;}
   .cart-count{background:var(--orange); color:#fff; border-radius:999px; min-width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-family:'Space Mono',monospace; padding:0 5px;}
 
-  .findus-strip{background:var(--dark); padding:30px 0 0; text-align:center;}
+  .findus-strip{background:var(--dark); padding:0 0 26px; text-align:center;}
+  .hero .findus-strip{background:transparent; padding:22px 0 0; margin-top:22px; border-top:2px solid rgba(255,255,255,0.35);}
+  .hero .findus-strip .wrap{padding-left:0; padding-right:0;}
   .findus-strip .findus-btn{display:inline-block; border:none; background:var(--yellow); color:var(--dark); font-weight:400; text-transform:uppercase; letter-spacing:.04em; font-size:21px; padding:15px 36px; border-radius:999px; text-decoration:none; box-shadow:0 3px 0 rgba(0,0,0,.35);}
   .findus-strip .contactus-btn{display:table; margin:14px auto 0;}
   .findus-strip .findus-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.35);}
   #find-us{scroll-margin-top:130px;}
-  .mode-bar{border-top:3px solid var(--orange); border-bottom:3px solid var(--orange); background:var(--dark); padding:16px 0; scroll-margin-top:130px;}
+  .mode-bar{border-top:3px solid var(--orange); border-bottom:none; background:var(--dark); padding:16px 0; scroll-margin-top:130px;}
   .mode-inner{max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:center;}
   .mode-label{font-size:32px; font-weight:900; color:#fff; letter-spacing:0.3px;}
   .seg{display:inline-flex; flex-wrap:wrap; justify-content:center; background:var(--paper); border:3px solid var(--orange); border-radius:999px; padding:6px; gap:6px;}
@@ -287,7 +289,7 @@
   .detox-card.featured{background:var(--orange); color:#fff; border-color:var(--orange);}
   .detox-card.featured .item-desc{color:#fff;}
   .detox-card.disabled{opacity:0.55;}
-  .detox-card.gallon-card{background:var(--dark); color:#fff; border-color:var(--dark);}
+  .detox-card.gallon-card{background:var(--card); color:#fff; border:1px solid rgba(255,255,255,0.18);}
   .detox-card.gallon-card .item-desc{color:rgba(255,255,255,0.85);}
   .detox-card.gallon-card .mono{color:#fff;}
   .detox-price{font-family:'Space Mono',monospace; font-size:22px; font-weight:700;}
@@ -464,7 +466,7 @@
   .preset-add{background:var(--yellow); color:var(--dark); font-size:15px; padding:12px 14px; width:100%;}
   @media (max-width:820px){ .preset-grid{grid-template-columns:1fr;} }
   /* Compact contact strip + jump nav */
-  .findus-strip{padding:14px 0 0;}
+  .findus-strip{padding:16px 0 24px;}
   .findus-strip .wrap{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
   .findus-strip .findus-btn, .findus-strip .contactus-btn{display:inline-block; margin:0; font-size:14px; padding:9px 16px; letter-spacing:.02em;}
   .jump-nav{padding:14px 0 4px; background:var(--paper);}
@@ -487,7 +489,7 @@
   /* ---- Simpler layout ---- */
   .hero{padding:14px 0 30px;}
   .mode-bar{padding:8px 0;}
-  .mode-label{font-size:27px;}
+  .mode-label{font-size:clamp(15px,5.3vw,27px); white-space:nowrap;}
   #modeBar .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; max-width:520px; border-radius:16px;}
   #modeBar .seg button{padding:11px 8px; font-size:14.5px;}
   .toggle-hint-icon{display:none;}
@@ -505,7 +507,7 @@
   @media (max-width:380px){ .jump-nav .chip{font-size:12px; padding:9px 8px;} }
   .lineup-photo{padding:14px 0 0; background:var(--dark);}
   .lineup-photo img{width:100%; height:auto; border-radius:14px; box-shadow:var(--shadow);}
-  .reorder-bar{display:none; background:var(--dark); border-bottom:3px solid var(--orange); padding:12px 0; text-align:center;}
+  .reorder-bar{display:none; background:var(--dark); border-bottom:none; padding:12px 0; text-align:center;}
   .reorder-btn{background:var(--yellow); color:var(--dark); border:none; border-radius:999px; padding:12px 22px; font-weight:800; font-size:16px; box-shadow:0 3px 0 rgba(0,0,0,.35);}
   .reorder-bar p{margin:0 0 8px; font-weight:700; font-size:15px;}
   .mm-details summary{cursor:pointer; font-weight:800; font-size:17px; margin:14px 0;}
@@ -536,13 +538,14 @@
   .gdeal-add.in-cart{background:var(--dark); color:#fff;}
   /* Section buttons + Mimosa gallon deal sit under the immunity shots, inside the builder box. */
   #builderContent .jump-nav{background:transparent; padding:22px 0 12px;}
-  #sixpack .jump-nav{background:transparent; padding:2px 0 40px;}
+  #sixpack .jump-nav{background:transparent; padding:2px 0 20px;}
+  .six-divider{border:none; border-top:2px solid rgba(255,255,255,0.35); margin:0 0 24px;}
   #sixpack .jump-nav .wrap{padding-left:0; padding-right:0;}
   #sixpack .jump-nav .chip{border-color:rgba(255,255,255,0.35); font-size:16px; padding:12px 16px;}
   @media (max-width:380px){ #sixpack .jump-nav .chip{font-size:14.5px; padding:11px 12px;} }
-  #builderContent .jump-nav .wrap, #builderContent .gdeal .wrap{padding-left:0; padding-right:0;}
+  #builderContent .jump-nav .wrap, #sixpack .gdeal .wrap{padding-left:0; padding-right:0;}
   #builderContent .jump-nav .chip{border-color:rgba(255,255,255,0.35);}
-  #builderContent .gdeal{padding:0;}
+  #sixpack .gdeal{padding:0; margin-bottom:6px;}
   /* Bottle photos on the single 16oz cards */
   #menuItems .item-photo{display:block; width:auto; height:110px; max-width:100%; object-fit:contain; margin:0 auto 4px;}
   #menuGrid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -965,6 +968,7 @@
   <div class="wrap">
     <p class="eyebrow">Fresh &middot; Made to order &middot; Phoenix, Arizona</p>
     <h1>Fresh-squeezed, bottled by hand — <em>by a mother &amp; son.</em></h1>
+    <div class="findus-strip"><div class="wrap"><a href="#find-us" class="btn findus-btn">📍 Where to find us</a><a href="sms:+14808750690" class="btn findus-btn contactus-btn">💬 Text us</a></div></div>
   </div>
 </section>
 
@@ -972,7 +976,6 @@
 <div class="sale-banner"><div class="wrap"><strong>🎉 25% OFF all juice cleanses!</strong><a href="#detox">Shop the cleanse sale ↓</a></div></div>
 <div class="lineup-photo"><div class="wrap"><img src="/images/my-moms-juice-bottle-lineup.webp" width=1600 height=558 alt="Our full lineup of fresh-pressed juices, horchata and lemonade in labeled bottles with orange caps"></div></div>
 
-<div class="findus-strip"><div class="wrap"><a href="#find-us" class="btn findus-btn">📍 Where to find us</a><a href="sms:+14808750690" class="btn findus-btn contactus-btn">💬 Text us</a></div></div>
 
 <div class="mode-bar" id="modeBar">
   <div class="wrap">
@@ -985,6 +988,7 @@
         <button type="button" class="mode-btn" data-mode="popup16th">Pickup — 16th St &amp; McDowell</button>
       </div>
       <span class="mode-note" id="modeNote">Please choose one to continue</span>
+      <span class="mode-label" id="step2Label" style="display:none; white-space:normal; margin-top:14px; text-align:center;">Step 2 — Choose your delivery or pickup date</span>
       <div id="homeDeliveryEstimate" style="display:none; margin-top:6px; background:var(--yellow); color:var(--dark); border-radius:10px; padding:14px 16px; text-align:center; font-weight:700; font-size:16px; line-height:1.4; max-width:420px;">
         Choose your delivery day:
         <div class="delivery-toggle" id="homeDeliveryToggle" role="radiogroup" aria-label="Delivery day"></div>
@@ -1016,11 +1020,11 @@
   </div>
 </div>
 
-<section class="section" id="sixpack" style="padding:24px 0 40px;">
+<section class="section" id="sixpack" style="padding:24px 0 40px; background:var(--dark);">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="mode-label" style="margin:0 0 8px;">Step 2 — Pick your juice</p>
+        <p class="mode-label" style="margin:0 0 8px;">Step 3 — Choose your juice</p>
 <nav class="jump-nav" aria-label="Jump to a section">
   <div class="wrap">
     <a class="chip" href="#sixpack">6-Packs</a>
@@ -1030,6 +1034,28 @@
     <a class="chip" href="#gallons">Gallons</a>
   </div>
 </nav>
+        <hr class="six-divider">
+<section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
+  <div class="wrap">
+    <div class="gdeal-card">
+      <img src="/images/mimosa-juice-gallon.webp" width="600" height="800" alt="Gallon of My Mom's Juice Mimosa Juice, fresh-squeezed orange juice">
+      <div class="gdeal-info">
+        <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
+        <p>Fresh-squeezed orange juice, 128oz</p>
+        <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
+      </div>
+      <div class="gdeal-actions">
+        <button type="button" class="gdeal-add" id="mimosaDealAdd">Add to cart</button>
+        <span class="qty-controls">
+          <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
+          <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
+          <button type="button" class="qbtn" data-delta="1" aria-label="Add a Mimosa Juice gallon">+</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+        <hr class="six-divider" style="margin-top:28px;">
         <h2 style="font-size:clamp(30px,5vw,44px);">6-packs — $36</h2>
       </div>
     </div>
@@ -1059,34 +1085,21 @@
           </span>
         </div>
         <p style="font-size:13px; margin:6px 0 0; color:#E9D8B4;">$5 each, or $4 each when ordering 5 or more.</p>
-
-<section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
-  <div class="wrap">
-    <div class="gdeal-card">
-      <img src="/images/mimosa-juice-gallon.webp" width="600" height="800" alt="Gallon of My Mom's Juice Mimosa Juice, fresh-squeezed orange juice">
-      <div class="gdeal-info">
-        <h2 id="mimosaDealTitle">Mimosa Juice Gallon</h2>
-        <p>Fresh-squeezed orange juice, 128oz</p>
-        <div class="gdeal-price"><s aria-label="Regular price $30">$30</s><strong aria-label="Sale price $20">$20</strong></div>
-      </div>
-      <div class="gdeal-actions">
-        <button type="button" class="gdeal-add" id="mimosaDealAdd">Add to cart</button>
-        <span class="qty-controls">
-          <button type="button" class="qbtn" data-delta="-1" aria-label="Remove a Mimosa Juice gallon">–</button>
-          <span class="qty mono" id="mimosaDealQty" aria-live="polite">0</span>
-          <button type="button" class="qbtn" data-delta="1" aria-label="Add a Mimosa Juice gallon">+</button>
-        </span>
       </div>
     </div>
   </div>
 </section>
+
+<section class="section" id="singles" style="padding:30px 0 40px; background:var(--dark); border-top:2px solid rgba(255,255,255,0.35);">
+  <div class="wrap">
+      <div id="singlesContent">
+
         <button type="button" id="jumpToExtraBottles" class="add-btn" style="display:none; text-align:center; padding:18px 32px; font-size:19px; width:100%; margin-top:16px; background:var(--yellow); color:var(--dark); box-sizing:border-box;">Add extra bottles to your order?</button>
-        <h3 class="display" style="font-size:24px; margin:30px 0 4px;">Single 16oz bottles — $7 each</h3>
+        <h3 class="display" style="font-size:min(clamp(30px,5vw,44px),6.1vw); margin:30px 0 4px; text-align:center; white-space:nowrap;">Single 16oz bottles — $7 each</h3>
         <div class="menu-grid" id="menuGrid" style="margin-top:12px;">
           <div id="menuItems" style="display:contents"></div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
@@ -1143,7 +1156,6 @@
         <h2 style="font-size:clamp(30px,5vw,44px); color:#fff;">Gallons &amp; Half Gallons</h2>
       </div>
     </div>
-    <p style="margin:0 0 16px; color:#fff;">Gallons (128oz) — $30 &middot; Half Gallons (64oz) — $19 &middot; Mimosa Juice gallon on sale for $20</p>
     <button type="button" id="startGallonsBtn" class="add-btn" style="display:none; padding:18px 32px; font-size:19px; width:100%; margin-bottom:16px; background:#fff; color:var(--orange);">Order gallons or half gallons</button>
     <p id="gallonSundayNote" style="display:none; margin:0 0 16px; color:#fff; font-weight:700;"></p>
     <div class="detox-grid" id="gallonGrid" style="margin-top:24px;"></div>
@@ -1265,7 +1277,7 @@
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Your order">
   <div class="cart-head">
-    <strong style="font-family:'Baloo 2',sans-serif; font-size:18px;">Step 3 — Check out: your order</strong>
+    <strong style="font-family:'Baloo 2',sans-serif; font-size:18px;">Step 4 — Check out: your order</strong>
     <button class="cart-close" id="closeCart" aria-label="Close cart">&times;</button>
   </div>
   <div class="cart-body-wrap">
@@ -3807,5 +3819,18 @@
     </div>
   </div>
 </div>
+<script>
+  // Show the "Step 2" heading whenever one of the date pickers is showing.
+  (function(){
+    const label = document.getElementById('step2Label');
+    const boxes = ['homeDeliveryEstimate','homePickupEstimate','homePopupEstimate','homePopup16Estimate']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    if(!label || !boxes.length) return;
+    const sync = () => { label.style.display = boxes.some(b => b.style.display !== 'none') ? 'block' : 'none'; };
+    const mo = new MutationObserver(sync);
+    boxes.forEach(b => mo.observe(b, { attributes:true, attributeFilter:['style'] }));
+    sync();
+  })();
+</script>
 </body>
 </html>
