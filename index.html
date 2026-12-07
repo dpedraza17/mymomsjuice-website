@@ -148,7 +148,7 @@
   #find-us{scroll-margin-top:130px;}
   .mode-bar{border-top:3px solid var(--orange); border-bottom:3px solid var(--orange); background:var(--dark); padding:16px 0; scroll-margin-top:130px;}
   .mode-inner{max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:center;}
-  .mode-label{font-size:24px; font-weight:900; color:#fff; letter-spacing:0.3px;}
+  .mode-label{font-size:32px; font-weight:900; color:#fff; letter-spacing:0.3px;}
   .seg{display:inline-flex; flex-wrap:wrap; justify-content:center; background:var(--paper); border:3px solid var(--orange); border-radius:999px; padding:6px; gap:6px;}
   .seg button{border:none; background:transparent; border-radius:999px; padding:14px 22px; font-weight:800; font-size:18px; color:var(--ink);}
   .seg button.active{background:var(--orange); color:#fff;}
@@ -197,7 +197,7 @@
     50%{ box-shadow: 0 0 0 6px rgba(232,90,43,0.35); }
   }
 
-  .hero{padding:20px 0 26px;}
+  .hero{padding:20px 0 40px;}
   .hero h1{font-size:clamp(32px,6vw,54px); color:var(--ink);}
   .hero h1 em{font-style:normal; color:var(--orange);}
   .hero p.lede{font-size:17px; max-width:540px; margin-top:14px; color:var(--muted); line-height:1.55;}
@@ -277,6 +277,8 @@
   #builderGrid .unavailable .bq-add{font-size:15.5px;}
   .builder-status{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
   .builder-status strong{font-family:'Space Mono',monospace;}
+  .builder-status{font-size:21px; font-weight:700;}
+  .builder-status strong{font-size:1.25em;}
 
   .detox-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
   .detox-card{background:#DCC495; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; color:var(--dark); border:2px solid var(--green);}
@@ -483,9 +485,9 @@
   @media (max-width:820px){ .preset-grid{grid-template-columns:1fr;} }
 
   /* ---- Simpler layout ---- */
-  .hero{padding:14px 0 8px;}
+  .hero{padding:14px 0 30px;}
   .mode-bar{padding:8px 0;}
-  .mode-label{font-size:20px;}
+  .mode-label{font-size:27px;}
   #modeBar .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; max-width:520px; border-radius:16px;}
   #modeBar .seg button{padding:11px 8px; font-size:14.5px;}
   .toggle-hint-icon{display:none;}
@@ -534,6 +536,10 @@
   .gdeal-add.in-cart{background:var(--dark); color:#fff;}
   /* Section buttons + Mimosa gallon deal sit under the immunity shots, inside the builder box. */
   #builderContent .jump-nav{background:transparent; padding:22px 0 12px;}
+  #sixpack .jump-nav{background:transparent; padding:2px 0 40px;}
+  #sixpack .jump-nav .wrap{padding-left:0; padding-right:0;}
+  #sixpack .jump-nav .chip{border-color:rgba(255,255,255,0.35); font-size:16px; padding:12px 16px;}
+  @media (max-width:380px){ #sixpack .jump-nav .chip{font-size:14.5px; padding:11px 12px;} }
   #builderContent .jump-nav .wrap, #builderContent .gdeal .wrap{padding-left:0; padding-right:0;}
   #builderContent .jump-nav .chip{border-color:rgba(255,255,255,0.35);}
   #builderContent .gdeal{padding:0;}
@@ -1015,18 +1021,30 @@
     <div class="section-head">
       <div>
         <p class="mode-label" style="margin:0 0 8px;">Step 2 — Pick your juice</p>
+<nav class="jump-nav" aria-label="Jump to a section">
+  <div class="wrap">
+    <a class="chip" href="#sixpack">6-Packs</a>
+    <a class="chip" href="#shotBuilderCard">Immunity shots</a>
+    <a class="chip" href="#" id="jumpSingles">Single bottles</a>
+    <a class="chip" href="#detox">Cleanses</a>
+    <a class="chip" href="#gallons">Gallons</a>
+  </div>
+</nav>
         <h2 style="font-size:clamp(30px,5vw,44px);">6-packs — $36</h2>
       </div>
     </div>
     <div class="builder" style="margin-top:0;">
       <div class="build-card">
         <h3 class="display">Build your own 6-pack</h3>
-        <p class="preset-desc">Pick up to 6 bottles total — any mix of flavors. $36</p>
+        <p id="sixPackAutoNote" style="margin:6px 0 4px; font-size:15px; font-weight:700;">Pick any 6 bottles and your 6-pack is added to your order automatically.</p>
         <button type="button" id="startBuilderBtn" class="add-btn build-btn" style="display:none;" aria-expanded="true" aria-controls="builderContent">Build your own 6-pack</button>
+        <div class="builder-status builder-status-top" style="margin:10px 0 12px;">
+          <span><strong class="mono" id="builderCountTop">0</strong> / 6 flavors selected</span>
+        </div>
         <div class="flavor-check-grid" id="builderGrid"></div>
         <div class="builder-status">
           <span><strong class="mono" id="builderCount">0</strong> / 6 flavors selected</span>
-          <p id="sixPackAutoNote" style="margin:14px 0 0; font-size:15px; font-weight:700; text-align:center;">Pick any 6 bottles and your 6-pack is added to your order automatically.</p>
+          
           
         </div>
       </div>
@@ -1041,15 +1059,6 @@
           </span>
         </div>
         <p style="font-size:13px; margin:6px 0 0; color:#E9D8B4;">$5 each, or $4 each when ordering 5 or more.</p>
-<nav class="jump-nav" aria-label="Jump to a section">
-  <div class="wrap">
-    <a class="chip" href="#sixpack">6-Packs</a>
-    <a class="chip" href="#shotBuilderCard">Immunity shots</a>
-    <a class="chip" href="#" id="jumpSingles">Single bottles</a>
-    <a class="chip" href="#detox">Cleanses</a>
-    <a class="chip" href="#gallons">Gallons</a>
-  </div>
-</nav>
 
 <section class="gdeal" id="mimosaDeal" aria-labelledby="mimosaDealTitle">
   <div class="wrap">
@@ -2313,6 +2322,9 @@
     if(heroImg && cartImg) cartImg.src = heroImg.src;
   })();
 
+  function setBuilderCount(n){
+    document.querySelectorAll('#builderCount, #builderCountTop').forEach(el => { el.textContent = n; });
+  }
   function builderTotal(){
     return Object.values(builderQty).reduce((a,b)=>a+b,0);
   }
@@ -2334,7 +2346,7 @@
     }
     document.getElementById('bqty-'+id).textContent = builderQty[id];
     btn.closest('.bq').classList.toggle('has-qty', builderQty[id] > 0);
-    document.getElementById('builderCount').textContent = builderTotal();
+    setBuilderCount(builderTotal());
     clearTimeout(builderGrid._autoAdd);
     if(builderTotal() === 6){
       // Short pause so the 6th pick visibly registers before the pack is added.
@@ -2354,7 +2366,7 @@
       const el = document.getElementById('bqty-'+id);
       if(el){ el.textContent = 0; el.closest('.bq').classList.remove('has-qty'); }
     });
-    document.getElementById('builderCount').textContent = 0;
+    setBuilderCount(0);
     showAddedToast('6-pack added to order', 4000);
     updateCartUI();
     moveToOtherDayIfNeeded();
@@ -3795,118 +3807,5 @@
     </div>
   </div>
 </div>
-<div class="email-popup-overlay" id="emailPopupOverlay">
-  <div class="email-popup" role="dialog" aria-modal="true" aria-labelledby="emailPopupTitle">
-    <button class="email-popup-close" id="emailPopupClose" aria-label="Close">&times;</button>
-    <h3 id="emailPopupTitle">Stay in the loop 🍊</h3>
-    <p>Enter your email to receive discount codes, be the first to hear about our latest announcements, and stay up to date with us.</p>
-    <form id="emailPopupForm">
-      <div class="name-row">
-        <input type="text" id="emailPopupFirstName" placeholder="First name" required autocomplete="given-name">
-        <input type="text" id="emailPopupLastName" placeholder="Last name" required autocomplete="family-name">
-      </div>
-      <input type="email" id="emailPopupInput" placeholder="you@example.com" required autocomplete="email">
-      <button type="submit" id="emailPopupSubmit">Sign me up</button>
-      <div class="email-popup-status" id="emailPopupStatus"></div>
-    </form>
-    <div id="emailPopupSuccess" style="display:none; text-align:center; padding:8px 0;">
-      <div style="font-size:34px; line-height:1;">✅</div>
-      <p style="margin:10px 0 0; font-size:17px; font-weight:800; color:var(--dark);">You're on the list!</p>
-      <p style="margin:4px 0 0; font-size:13.5px; color:var(--dark);">Keep an eye on your inbox for discounts and updates.</p>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function(){
-    const SUBSCRIBE_API_URL = "https://mymomsjuice-checkout-backend.onrender.com/api/subscribe";
-    const STORAGE_KEY = 'mmj_email_popup_dismissed';
-
-    // Don't show again if the visitor already dismissed it or already
-    // signed up, on this device.
-    if (localStorage.getItem(STORAGE_KEY)) return;
-
-    const overlay = document.getElementById('emailPopupOverlay');
-    const closeBtn = document.getElementById('emailPopupClose');
-    const form = document.getElementById('emailPopupForm');
-    const firstNameInput = document.getElementById('emailPopupFirstName');
-    const lastNameInput = document.getElementById('emailPopupLastName');
-    const input = document.getElementById('emailPopupInput');
-    const submitBtn = document.getElementById('emailPopupSubmit');
-    const status = document.getElementById('emailPopupStatus');
-
-    function dismiss(){
-      overlay.classList.remove('show');
-      localStorage.setItem(STORAGE_KEY, '1');
-    }
-
-    // Never interrupt someone who is ordering: show this right after an order
-    // is placed (once the confirmation box is closed), or to a visitor who has
-    // been browsing for a minute with nothing in their cart.
-    function cartBusy(){
-      const drawer = document.getElementById('cartDrawer');
-      return (drawer && drawer.classList.contains('open')) || (typeof totalCount === 'function' && totalCount() > 0);
-    }
-    function showPopup(){ overlay.classList.add('show'); }
-    if (window.__orderJustPlaced) {
-      (function waitForConfirmation(){
-        const o = document.getElementById('orderStatusOverlay');
-        if (o && o.style.display !== 'none') { setTimeout(waitForConfirmation, 800); return; }
-        setTimeout(showPopup, 1200);
-      })();
-    } else {
-      setTimeout(function check(){
-        if (cartBusy()) { setTimeout(check, 20000); return; }
-        showPopup();
-      }, 60000);
-    }
-
-    closeBtn.addEventListener('click', dismiss);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('show')) dismiss();
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = input.value.trim();
-      const firstName = firstNameInput.value.trim();
-      const lastName = lastNameInput.value.trim();
-      if (!email || !firstName || !lastName) return;
-
-      submitBtn.disabled = true;
-      status.textContent = '';
-      status.className = 'email-popup-status';
-
-      try {
-        const resp = await fetch(SUBSCRIBE_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, firstName, lastName }),
-        });
-        const data = await resp.json().catch(() => ({}));
-
-        if (!resp.ok) {
-          status.textContent = data.error || "Something went wrong. Please try again.";
-          status.classList.add('error');
-          submitBtn.disabled = false;
-          return;
-        }
-
-        status.textContent = "You're on the list! 🎉";
-        status.classList.add('success');
-        localStorage.setItem(STORAGE_KEY, '1');
-        form.style.display = 'none';
-        document.getElementById('emailPopupSuccess').style.display = 'block';
-        setTimeout(dismiss, 3000);
-      } catch (err) {
-        status.textContent = "Something went wrong. Please try again.";
-        status.classList.add('error');
-        submitBtn.disabled = false;
-      }
-    });
-  })();
-</script>
-
 </body>
 </html>
