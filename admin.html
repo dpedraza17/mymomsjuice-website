@@ -1674,8 +1674,8 @@
   // Holiday closures — matches CLOSED_DELIVERY_DATES / CLOSED_POPUP_DATES in
   // server.js and index.html (keep all three in sync).
   const MO_CLOSED_DELIVERY_DATES = ['2026-11-27', '2026-11-29', '2026-12-25', '2026-12-27'];
-  const MO_CLOSED_POPUP_DATES = ['2026-11-28', '2026-11-29', '2026-12-26', '2026-12-27'];
-  const MO_CLOSED_MESA_PICKUP_DATES = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-12-25', '2026-12-26', '2026-12-27'];
+  const MO_CLOSED_POPUP_DATES = ['2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-26', '2026-12-27'];
+  const MO_CLOSED_MESA_PICKUP_DATES = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-25', '2026-12-26', '2026-12-27'];
   function moAzNow(){ return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Phoenix' })); }
   function moDeliveryCutoff(d){
     if (d.getDay() === 0) return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 20, 0, 0); // Sat 8pm
