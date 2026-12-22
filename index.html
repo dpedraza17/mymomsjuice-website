@@ -965,6 +965,15 @@
   <div class="free-del-banner">🚚 Free delivery on orders of $100 or more</div>
 </header>
 
+<div id="closedBanner" style="background:#B3261E; color:#fff; text-align:center; padding:18px 16px; line-height:1.4;">
+  <strong style="display:block; font-size:22px;">We're closed until Friday, January 1</strong>
+  <span style="font-size:16px; font-weight:700;">No pickups or deliveries until then. You can still order ahead for January 1 or later.</span>
+</div>
+<script>
+  // Takes the notice down by itself on January 1 (Arizona time).
+  if (new Date().toLocaleDateString('en-CA', { timeZone: 'America/Phoenix' }) >= '2027-01-01') document.getElementById('closedBanner').remove();
+</script>
+
 <section class="hero" id="intro">
   <div class="wrap">
     <p class="eyebrow">Fresh &middot; Made to order &middot; Phoenix, Arizona</p>
@@ -2803,11 +2812,11 @@
 
   // Days we're closed (holidays). Closed days can't be ordered: they stay out
   // of the real date lists below and are drawn faded in the day pickers.
-  // Delivery: the Fri & Sun after Thanksgiving, Christmas Day & the Sunday after.
+  // Delivery: the Fri & Sun after Thanksgiving, and every delivery day Dec 23-31.
   // Pop-ups (both locations): those same two weekends. Mesa pickup: closed too.
   // Matches the CLOSED_* lists in server.js and
   // admin.html — keep all three in sync.
-  const CLOSED_DELIVERY_DATES = ['2026-11-27', '2026-11-29', '2026-12-25', '2026-12-27'];
+  const CLOSED_DELIVERY_DATES = ['2026-11-27', '2026-11-29', '2026-12-23', '2026-12-25', '2026-12-27', '2026-12-30'];
   const CLOSED_POPUP_DATES = ['2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-26', '2026-12-27'];
   // Mesa pickup: the whole Fri–Sun of both weekends.
   const CLOSED_MESA_PICKUP_DATES = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-25', '2026-12-26', '2026-12-27'];
