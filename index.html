@@ -443,6 +443,9 @@
   @keyframes dayShake{0%,60%,100%{transform:translateX(0) rotate(0);}6%{transform:translateX(-4px) rotate(-2deg);}12%{transform:translateX(4px) rotate(2deg);}18%{transform:translateX(-4px) rotate(-2deg);}24%{transform:translateX(4px) rotate(2deg);}30%{transform:translateX(-2px) rotate(-1deg);}36%{transform:translateX(2px) rotate(1deg);}42%{transform:translateX(0) rotate(0);}}
   @media (prefers-reduced-motion:reduce){.delivery-opt.selected{animation:none;}}
   .delivery-opt.selected .opt-tag{opacity:1;}
+  /* Step 2 and cart: the chosen day gets an orange outline instead of a solid fill. */
+  #modeBar .delivery-opt.selected, #cartDrawer .delivery-opt.selected{background:#fff; border:4px solid var(--orange); color:var(--dark); box-shadow:0 3px 0 rgba(13,34,19,.35);}
+  #modeBar .delivery-opt.selected .opt-radio, #cartDrawer .delivery-opt.selected .opt-radio{border-color:var(--orange); background:var(--orange); box-shadow:inset 0 0 0 2px #fff;}
   .delivery-opt{min-width:0;}
   /* Closed (holiday) days: shown but faded and not tappable. */
   .delivery-opt.closed{opacity:.42; background:#EFEBDD; border-style:dashed; border-color:rgba(13,34,19,.45); color:rgba(13,34,19,.7); box-shadow:none; cursor:not-allowed; animation:none; transform:none;}
@@ -986,7 +989,6 @@
 </section>
 
 
-<div class="sale-banner"><div class="wrap"><strong>🎉 25% OFF all juice cleanses!</strong><a href="#detox">Shop the cleanse sale ↓</a></div></div>
 <div class="lineup-photo"><div class="wrap"><img src="/images/my-moms-juice-bottle-lineup.webp" width=1600 height=558 alt="Our full lineup of fresh-pressed juices, horchata and lemonade in labeled bottles with orange caps"></div></div>
 
 
@@ -1001,7 +1003,7 @@
         <button type="button" class="mode-btn" data-mode="popup16th">Pickup — 16th St &amp; McDowell</button>
       </div>
       <span class="mode-note" id="modeNote">Please choose one to continue</span>
-      <span class="mode-label" id="step2Label" style="display:none; white-space:normal; margin-top:14px; text-align:center;">Step 2 — Choose your delivery or pickup date</span>
+      <span class="mode-label" id="step2Label" style="display:none; white-space:normal; margin-top:40px; text-align:center;">Step 2 — Choose your delivery or pickup date</span>
       <div id="homeDeliveryEstimate" style="display:none; margin-top:6px; background:var(--yellow); color:var(--dark); border-radius:10px; padding:14px 16px; text-align:center; font-weight:700; font-size:16px; line-height:1.4; max-width:420px;">
         Choose your delivery day:
         <div class="delivery-toggle" id="homeDeliveryToggle" role="radiogroup" aria-label="Delivery day"></div>
@@ -1033,7 +1035,7 @@
   </div>
 </div>
 
-<section class="section" id="sixpack" style="padding:24px 0 40px; background:var(--dark);">
+<section class="section" id="sixpack" style="padding:50px 0 40px; background:var(--dark);">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -1130,33 +1132,33 @@
         <span class="pill">Beginner</span>
         <h3 class="display" style="font-size:20px;">1-Day Cleanse</h3>
         <p class="item-desc">5 bottles + 1 immunity shot.</p>
-        <div class="detox-price mono"><s class="was-price">$40</s> <span class="now-price">$30</span></div>
-        <button class="add-btn" data-detox="1" data-price="30">Add to order</button>
+        <div class="detox-price mono">$40</div>
+        <button class="add-btn" data-detox="1" data-price="40">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">2-Day Cleanse</h3>
         <p class="item-desc">10 bottles + 2 immunity shots.</p>
-        <div class="detox-price mono"><s class="was-price">$80</s> <span class="now-price">$60</span></div>
-        <button class="add-btn" data-detox="2" data-price="60">Add to order</button>
+        <div class="detox-price mono">$80</div>
+        <button class="add-btn" data-detox="2" data-price="80">Add to order</button>
       </div>
       <div class="detox-card featured">
         <span class="pill">Most popular</span>
         <h3 class="display" style="font-size:20px;">3-Day Cleanse</h3>
         <p class="item-desc">15 bottles + 3 immunity shots.</p>
-        <div class="detox-price mono"><s class="was-price">$115</s> <span class="now-price">$86.25</span></div>
-        <button class="add-btn" data-detox="3" data-price="86.25" style="background:#fff; color:var(--orange);">Add to order</button>
+        <div class="detox-price mono">$115</div>
+        <button class="add-btn" data-detox="3" data-price="115" style="background:#fff; color:var(--orange);">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">4-Day Cleanse</h3>
         <p class="item-desc">20 bottles + 4 immunity shots.</p>
-        <div class="detox-price mono"><s class="was-price">$145</s> <span class="now-price">$108.75</span></div>
-        <button class="add-btn" data-detox="4" data-price="108.75">Add to order</button>
+        <div class="detox-price mono">$145</div>
+        <button class="add-btn" data-detox="4" data-price="145">Add to order</button>
       </div>
       <div class="detox-card">
         <h3 class="display" style="font-size:20px;">5-Day Cleanse</h3>
         <p class="item-desc">25 bottles + 5 immunity shots.</p>
-        <div class="detox-price mono"><s class="was-price">$170</s> <span class="now-price">$127.50</span></div>
-        <button class="add-btn" data-detox="5" data-price="127.50">Add to order</button>
+        <div class="detox-price mono">$170</div>
+        <button class="add-btn" data-detox="5" data-price="170">Add to order</button>
       </div>
     </div>
   </div>
@@ -1229,23 +1231,19 @@
         <h3>The Kitchen's Market</h3>
         <p class="addr">The Kitchen's Market — 2655 W Guadalupe Rd, Suite 13, Mesa, AZ</p>
         <ul>
-          <li>Wed–Fri: 8am–5pm, Sat: 8am–3pm, Sun: 10am–3pm</li>
-          <li>Stop by anytime during business hours to purchase whatever's in stock</li>
-          <li>Pickup orders are due Thursday night for Friday, Friday at 8pm for Saturday and Saturday at 8pm for Sunday. For Saturday and Sunday, only our 7 main juice bottles can be ordered after Thursday night.</li>
+          <li>Wed &amp; Fri: 8am–5pm, Sat: 8am–3pm, Sun: 10am–3pm</li>
         </ul>
       </div>
       <div class="find-card" id="popupCard">
         <h3>Pop-Up on 83rd Ave &amp; McDowell</h3>
         <ul>
-          <li>Saturdays 9am–1pm, Sundays 9am–2pm (8367 W McDowell Rd, Tolleson, AZ).</li>
-          <li>Stop by to purchase during business hours or place a pickup order (highly recommended) — orders are due Friday at 8pm for Saturday pickup and Saturday at 8pm for Sunday pickup. After Thursday night, only our 7 main juice bottles (Green Juice, El Vampiro, The Son's Favorite, Mimosa Juice, Watermelon, Citrus Sunrise, Fresh Grapefruit) can be ordered — all other flavors are due by Thursday night.</li>
+          <li>Saturdays 9am–1pm, Sundays 9am–2pm (8367 W McDowell Rd, Tolleson, AZ)</li>
         </ul>
       </div>
       <div class="find-card" id="popup16Card">
         <h3>Pop-Up on 16th St &amp; McDowell</h3>
         <ul>
-          <li>Every Saturday 9am–1pm (1710 N 16th St, Phoenix, AZ).</li>
-          <li>Stop by to purchase during business hours or place a pickup order (highly recommended) — pickup orders for Saturday are due by Friday at 8pm. After Thursday night, only our 7 main juice bottles (Green Juice, El Vampiro, The Son's Favorite, Mimosa Juice, Watermelon, Citrus Sunrise, Fresh Grapefruit) can be ordered — all other flavors are due by Thursday night.</li>
+          <li>Saturdays 9am–1pm (1710 N 16th St, Phoenix, AZ)</li>
         </ul>
       </div>
       <div class="find-card" id="deliveryCard">
@@ -1363,19 +1361,19 @@
       Choose your pickup day:
         <div class="delivery-toggle" id="pickupToggle" role="radiogroup" aria-label="Pickup day"></div>
         <div class="delivery-hint">Tap a day to choose</div>
-      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">The Kitchen's Market<br>2655 W Guadalupe Rd Suite 13, Mesa, AZ<br>Fri 8am–5pm · Sat 8am–3pm · Sun 10am–3pm<br>Order by Thu night for Fri, Fri 8pm for Sat, Sat 8pm for Sun (Sat &amp; Sun after Thu night: 7 main juices only)</div>
+      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">The Kitchen's Market<br>2655 W Guadalupe Rd Suite 13, Mesa, AZ<br>Wed &amp; Fri 8am–5pm · Sat 8am–3pm · Sun 10am–3pm</div>
     </div>
     <div id="popupEstimate" style="display:none; margin-bottom:18px; background:var(--yellow); color:var(--dark); border-radius:10px; padding:14px 16px; text-align:center; font-weight:700; font-size:16px; line-height:1.4;">
       Choose your pickup day:
         <div class="delivery-toggle" id="popupToggle" role="radiogroup" aria-label="Pickup day"></div>
         <div class="delivery-hint">Tap a day to choose</div>
-      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">8367 W McDowell Rd, Tolleson, AZ<br>Sat 9am–1pm · Sun 9am–2pm<br>Order by Fri 8pm for Sat, Sat 8pm for Sun (after Thu night: 7 main juices only)</div>
+      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">8367 W McDowell Rd, Tolleson, AZ<br>Sat 9am–1pm · Sun 9am–2pm</div>
     </div>
     <div id="popup16Estimate" style="display:none; margin-bottom:18px; background:var(--yellow); color:var(--dark); border-radius:10px; padding:14px 16px; text-align:center; font-weight:700; font-size:16px; line-height:1.4;">
       Choose your pickup day:
         <div class="delivery-toggle" id="popup16Toggle" role="radiogroup" aria-label="Pickup day"></div>
         <div class="delivery-hint">Tap a day to choose</div>
-      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">1710 N 16th St, Phoenix, AZ<br>Saturdays 9am–1pm<br>Order by Friday 8pm for Saturday pickup (after Thu night: 7 main juices only)</div>
+      <div style="font-size:13px; font-weight:600; margin-top:6px; line-height:1.4;">1710 N 16th St, Phoenix, AZ<br>Saturdays 9am–1pm</div>
     </div>
     </div>
     <div style="display:flex; gap:10px;">
@@ -1574,7 +1572,7 @@
       });
     }
     if (Array.isArray(saved.sixPacks)) sixPacks = saved.sixPacks.filter(isCurrentPack);
-    if (Array.isArray(saved.detoxes)) detoxes = saved.detoxes;
+    if (Array.isArray(saved.detoxes)) detoxes = saved.detoxes.filter(d => d && DETOX_PRICE_BY_DAYS[d.days]).map(d => ({ days: String(d.days), price: DETOX_PRICE_BY_DAYS[d.days] }));
     if (saved.extras && typeof saved.extras === 'object'){
       extras.shot = Math.max(0, Number(saved.extras.shot) || 0);
       extras.hydration = Math.max(0, Number(saved.extras.hydration) || 0);
@@ -1653,8 +1651,7 @@
     if (!moveToOtherDayIfNeeded()) openCart();
   }
   // Detox price by length, so a reordered cleanse keeps the right price.
-  // 25% off sale prices (regular: 40, 80, 115, 145, 170).
-  const DETOX_PRICE_BY_DAYS = { 1:30, 2:60, 3:86.25, 4:108.75, 5:127.5 };
+  const DETOX_PRICE_BY_DAYS = { 1:40, 2:80, 3:115, 4:145, 5:170 };
 
   function sixPackLabel(flavorMap){
     return Object.entries(flavorMap).map(([id,qty])=>{
@@ -1752,7 +1749,7 @@
   }
   function conflictReasonText(d, hit){
     const parts = [];
-    if(!d.isPickup && d.dow === 3 && hit.some(h => h.indexOf('Pepino') !== -1)) parts.push(PEPINO_MSG);
+    if(d.dow === 3 && hit.some(h => h.indexOf('Pepino') !== -1)) parts.push(PEPINO_MSG);
     if((d.dow === 0 || d.dow === 6) && !d.bigSizesOk) parts.push(weekendRuleText(d));
     const shifted = d.isPickup ? [] : (DELIVERY_SHIFT_ITEMS[d.iso] || []);
     if(shifted.length){
@@ -2721,7 +2718,7 @@
   overlay.addEventListener('click', closeCartFn);
 
   let mode = 'delivery';
-  const PICKUP_DAYS = { pickup:[5,6,0], popup:[6,0], popup16th:[6] };
+  const PICKUP_DAYS = { pickup:[3,5,6,0], popup:[6,0], popup16th:[6] };
   const PICKUP_OPTION_COUNT = 4;
   const pickupChosenIso = { pickup:null, popup:null, popup16th:null }; // the pickup date each location has selected
   const PICKUP_TOGGLE_IDS = { pickup:['homePickupToggle','pickupToggle'], popup:['homePopupToggle','popupToggle'], popup16th:['homePopup16Toggle','popup16Toggle'] };
@@ -2819,7 +2816,7 @@
   const CLOSED_DELIVERY_DATES = ['2026-11-27', '2026-11-29', '2026-12-23', '2026-12-25', '2026-12-27', '2026-12-30'];
   const CLOSED_POPUP_DATES = ['2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-26', '2026-12-27'];
   // Mesa pickup: the whole Fri–Sun of both weekends.
-  const CLOSED_MESA_PICKUP_DATES = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-25', '2026-12-26', '2026-12-27'];
+  const CLOSED_MESA_PICKUP_DATES = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-12-12', '2026-12-13', '2026-12-23', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-30'];
   function localIso(d){
     const pad = n => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -2915,7 +2912,7 @@
     const btn = document.getElementById('cartFulfillChange');
     if(!sumEl || !editEl || !textEl || !btn) return;
     const PICKUP_INFO = {
-      pickup:    { addr:"The Kitchen's Market, 2655 W Guadalupe Rd Suite 13, Mesa, AZ", hours:{5:'8am–5pm', 6:'8am–3pm', 0:'10am–3pm'} },
+      pickup:    { addr:"The Kitchen's Market, 2655 W Guadalupe Rd Suite 13, Mesa, AZ", hours:{3:'8am–5pm', 5:'8am–5pm', 6:'8am–3pm', 0:'10am–3pm'} },
       popup:     { addr:'8367 W McDowell Rd, Tolleson, AZ', hours:{6:'9am–1pm', 0:'9am–2pm'} },
       popup16th: { addr:'1710 N 16th St, Phoenix, AZ', hours:{6:'9am–1pm'} }
     };
@@ -3033,7 +3030,7 @@
       isPickup: true,
       dow: d.getDay(),
       iso: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
-      bigSizesOk: d.getDay() === 5 || now <= new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 3) % 7), 23, 59, 59),
+      bigSizesOk: d.getDay() === 3 || d.getDay() === 5 || now <= new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 3) % 7), 23, 59, 59),
       dayName: d.toLocaleDateString('en-US', { weekday: 'long' }),
       dateStr: d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
       shortDate: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -3103,16 +3100,16 @@
     popupCard.classList.remove('active');
     popup16Card.classList.remove('active');
     if(mode==='pickup'){
-      modeNote.textContent = "The Kitchen's Market, 2655 W Guadalupe Rd, Mesa · order by Thu night (Fri), Fri 8pm (Sat) or Sat 8pm (Sun)";
+      modeNote.textContent = "The Kitchen's Market, 2655 W Guadalupe Rd, Mesa · Wed & Fri 8am–5pm, Sat 8am–3pm, Sun 10am–3pm";
       pickupCard.classList.add('active');
     } else if(mode==='delivery'){
       modeNote.textContent = ''; // delivery timing is explained in the day picker and cart
       deliveryCard.classList.add('active');
     } else if(mode==='popup16th'){
-      modeNote.textContent = '1710 N 16th St, Phoenix · Saturdays 9am–1pm · order by Friday 8pm';
+      modeNote.textContent = '1710 N 16th St, Phoenix · Saturdays 9am–1pm';
       popup16Card.classList.add('active');
     } else {
-      modeNote.textContent = '8367 W McDowell Rd, Tolleson · Sat 9am–1pm, Sun 9am–2pm · order by Fri 8pm (Sat) or Sat 8pm (Sun)';
+      modeNote.textContent = '8367 W McDowell Rd, Tolleson · Sat 9am–1pm, Sun 9am–2pm';
       popupCard.classList.add('active');
     }
     modeNote.style.display = modeNote.textContent ? '' : 'none';
